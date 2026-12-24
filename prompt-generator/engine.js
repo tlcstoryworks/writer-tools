@@ -70,7 +70,7 @@ function generateChallenge(options = {}) {
       if (!prompt || prompt.number !== number || prompt.category !== category) {
         throw new Error("Prompt bank numbering mismatch for " + category + " #" + number + ".");
       }
-      prompts.push({ ...prompt, kept: true, locked: false });
+      prompts.push({ ...prompt, kept: false, locked: false });
       promptRolls.push({ die: number, promptId: prompt.id });
     }
 
