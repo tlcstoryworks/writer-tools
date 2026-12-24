@@ -3,24 +3,14 @@
 
   const STORAGE_KEY = "tlc-storyworks-theme";
   const DEFAULT_THEME = {
-    preset: "tlc", bg:"#17131a", panel:"#241d29", panelHover:"#2d2433", text:"#f7f1f5", muted:"#c6b8c5", accent:"#d7a9c9", accentStrong:"#efc8df", track:"#3a2e3d",
+    preset: "silver", bg:"#eceef0", panel:"#ffffff", panelHover:"#e1e4e7", text:"#25282c", muted:"#555c64", accent:"#646b73", accentStrong:"#3f454c", track:"#c9cdd2",
     fontFamily:"dm-sans", headingFontFamily:"libre-baskerville", textScale:"1", lineHeight:"1.6"
   };
-  const TIMER_DEFAULT_THEME = {
-    name:"Timer Neutral", preset:"neutral", bg:"#f2f2f0", panel:"#ffffff", panelHover:"#e7e7e4", text:"#202020", muted:"#5f5f5b", accent:"#555555", accentStrong:"#303030", track:"#d0d0cc",
-    fontFamily:"system-sans", headingFontFamily:"system-serif", textScale:"1", lineHeight:"1.6"
-  };
+  const TIMER_DEFAULT_THEME = { name:"Silver", ...DEFAULT_THEME };
   const PRESETS = {
-    tlc: { name:"TLC Storyworks", ...DEFAULT_THEME },
-    neutral: TIMER_DEFAULT_THEME,
-    light: { name:"Light", preset:"light", bg:"#f7f1df", panel:"#fffdf6", panelHover:"#eee5cd", text:"#2d2921", muted:"#6d6659", accent:"#9a7a45", accentStrong:"#765b2f", track:"#d8ccb0" },
-    dark: { name:"Dark", preset:"dark", bg:"#0b121c", panel:"#162333", panelHover:"#203247", text:"#f2f7fc", muted:"#b5c2cf", accent:"#82b6e8", accentStrong:"#b4d5f4", track:"#30465c" },
-    warmNeutral: { name:"Warm Neutral", preset:"warm-neutral", bg:"#eee7de", panel:"#fbf7f1", panelHover:"#e5dcd1", text:"#302b27", muted:"#6d6259", accent:"#8a674d", accentStrong:"#694a35", track:"#d3c6b9" },
-    coolNeutral: { name:"Cool Neutral", preset:"cool-neutral", bg:"#e9edef", panel:"#fafcfd", panelHover:"#dde3e7", text:"#263039", muted:"#5f6b74", accent:"#536878", accentStrong:"#394b59", track:"#c8d0d5" },
-    softGray: { name:"Soft Gray", preset:"soft-gray", bg:"#e5e6e8", panel:"#f6f6f7", panelHover:"#dcdde0", text:"#25262a", muted:"#62646a", accent:"#686b73", accentStrong:"#4b4e55", track:"#c6c7ca" },
-    inkPaper: { name:"Ink & Paper", preset:"ink-paper", bg:"#e5dccb", panel:"#f8f2e7", panelHover:"#dcd0bd", text:"#1f1c18", muted:"#5e564c", accent:"#6a6258", accentStrong:"#423c35", track:"#c7b9a5" },
-    monochrome: { name:"Monochrome", preset:"monochrome", bg:"#171717", panel:"#252525", panelHover:"#333333", text:"#f5f5f5", muted:"#c2c2c2", accent:"#d0d0d0", accentStrong:"#ffffff", track:"#4a4a4a" },
-    contrast: { name:"High Contrast", preset:"contrast", bg:"#000000", panel:"#111111", panelHover:"#222222", text:"#ffffff", muted:"#e8e8e8", accent:"#ffff00", accentStrong:"#ffff00", track:"#666666" }
+    silver: { name:"Silver", ...DEFAULT_THEME },
+    graphite: { name:"Graphite", preset:"graphite", bg:"#17191c", panel:"#24272b", panelHover:"#30343a", text:"#f2f3f4", muted:"#c0c4c9", accent:"#c4c9ce", accentStrong:"#eef0f2", track:"#454a50", fontFamily:"dm-sans", headingFontFamily:"libre-baskerville", textScale:"1", lineHeight:"1.6" },
+    contrast: { name:"High Contrast", preset:"contrast", bg:"#000000", panel:"#111111", panelHover:"#222222", text:"#ffffff", muted:"#eeeeee", accent:"#ffffff", accentStrong:"#ffffff", track:"#777777" }
   };
   const KEYS = ["bg","panel","panelHover","text","muted","accent","accentStrong","track"];
   const FONT_OPTIONS = {
@@ -38,7 +28,7 @@
   const $ = id => document.getElementById(id);
   function load() {
     const pageDefault = document.body?.dataset.tool === "timer" ? TIMER_DEFAULT_THEME : DEFAULT_THEME;
-    try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved && saved.bg && saved.text && saved.accent) return { ...pageDefault, ...saved }; }
+    try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved && saved.bg && saved.text && saved.accent) { if (saved.preset === "tlc" || saved.preset === "neutral") return { ...pageDefault }; if (saved.preset === "monochrome") return { ...PRESETS.graphite }; return { ...pageDefault, ...saved }; } }
     catch {}
     return { ...pageDefault };
   }
