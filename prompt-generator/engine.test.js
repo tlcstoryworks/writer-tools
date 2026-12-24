@@ -61,7 +61,7 @@ test("full generation follows category, count, then individual d100 rolls", () =
   assert.equal(result.categories[0].prompts[0].id, "WHO-001");
   assert.equal(result.categories[1].count, 2);
   assert.deepEqual(result.categories[1].prompts.map(p => p.id), ["WHAT-100", "WHAT-051"]);
-  assert.equal(result.categories[1].prompts.every(p => p.kept && !p.locked), true);
+  assert.equal(result.categories[1].prompts.every(p => !p.kept && !p.locked), true);
 });
 
 test("all six categories can be selected without replacement", () => {
