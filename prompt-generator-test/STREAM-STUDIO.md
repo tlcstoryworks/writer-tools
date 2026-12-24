@@ -1,4 +1,4 @@
-# Prompt Generator Stream Studio — Phase 5 test
+# Prompt Generator Stream Studio — Phase 6 test
 
 This is a separate test page. It does not replace the live Prompt Generator.
 
@@ -8,28 +8,52 @@ This is a separate test page. It does not replace the live Prompt Generator.
 - OBS / Streamlabs display-only source: `stream.html?viewer`
 - Interactive OBS fallback: `stream.html?viewer&control=1`
 
-## Layouts
+## Phase 5 — Prompt display
 
 - **Single Prompt Card** — one ingredient at a time; Previous / Reveal Next changes the active card.
 - **Ingredient Grid** — all ingredients in the current challenge, grouped by category.
 - **Rolling Reveal** — one ingredient at a time with a visible progress count.
+- Host can roll a challenge, move forward/backward, reroll the active ingredient, change layout, and reset the prompt display.
 
-## Host controls
+## Phase 6A — Event controls
 
-Roll a challenge, move forward/backward through ingredients, reroll the active ingredient, change the display layout, or reset the viewer. The prompt bank and dice engine are shared with the test generator.
+The host can set an event title and round label, start a round, advance to the next numbered round, or end the event. The OBS viewer displays the event title and current round above the prompt display. Ending an event pauses the timer and preserves the prompt display.
+
+## Phase 6B — Writing sprint timer
+
+- Presets: 5, 10, 15, 20, 25, 30, 45, and 60 minutes.
+- Custom duration: 1–180 minutes.
+- Start, pause, resume, and reset controls.
+- Countdown is based on a shared end timestamp, so the viewer does not depend on a background interval staying perfectly on time.
+- The host receives a completion message when the timer reaches zero. The event remains active until the host ends it or starts another round.
+- Starting a new round resets and starts a fresh sprint using the currently selected duration.
 
 ## State sharing
 
-The first implementation synchronizes same-origin pages with `localStorage` and `BroadcastChannel`. This should work between ordinary browser tabs on the same browser profile. OBS Browser Source / Streamlabs storage isolation can vary by setup, so test the viewer URL in the actual streaming application before relying on it live.
+The prompt challenge, event details, round, and timer state synchronize through the same-origin `localStorage` key and `BroadcastChannel`. The timer stores its target end time rather than relying on interval ticks, which keeps the countdown aligned across host and viewer tabs.
 
-The interactive fallback URL includes its own Roll, Reveal, Previous, Reroll, and Reset controls. Use it when you want the Browser Source itself to operate the generator without a separate host page.
+OBS Browser Source / Streamlabs storage isolation can vary by setup. Test the viewer URL in the actual streaming application before relying on it live. If the Browser Source cannot share storage with the host page, use the interactive fallback or configure the source to use the same browser storage context where supported.
 
 ## Test checklist
 
+### Prompt display
 - Open host controls and display-only viewer in separate tabs.
 - Roll a challenge and confirm the viewer updates.
 - Try all three layouts.
 - Reveal forward/backward and reroll the active ingredient.
 - Reset and confirm the viewer clears.
 - Test the interactive fallback independently.
-- Add the display-only URL as an OBS / Streamlabs Browser Source and verify transparency, sizing, and live updates.
+
+### Event and timer
+- Change event title and round label; confirm both appear in the viewer.
+- Start a round and confirm the timer begins on both pages.
+- Pause, resume, and reset the timer.
+- Apply each preset and a custom duration.
+- Advance to the next round and confirm the round number increments and timer restarts.
+- End the event and confirm the timer pauses while the prompt display remains.
+- For a quick completion test, use a one-minute custom duration and let it reach zero.
+
+### OBS / Streamlabs
+- Add the display-only URL as a Browser Source.
+- Verify transparency, sizing, readable event banner, timer, and live prompt updates.
+- Confirm host controls and viewer stay synchronized in the actual streaming application.
