@@ -113,3 +113,28 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--theme-heading-font-family); }
 
 /* Theme chooser belongs to the host interface, never an embedded display. */
 .stream-viewer-mode .theme-button, body.viewer .theme-button, body.embed .theme-button { display:none !important; }
+
+/* Link states: keep visited links as readable as unvisited links in every preset. */
+a:not(.tool-card):link,
+a:not(.tool-card):visited {
+  color: var(--theme-accent-strong) !important;
+  text-decoration-color: currentColor;
+  text-underline-offset: .18em;
+}
+
+a:not(.tool-card):hover {
+  color: var(--theme-text) !important;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+a:not(.tool-card):active {
+  color: var(--theme-text) !important;
+}
+
+a:not(.tool-card):focus-visible {
+  color: var(--theme-text) !important;
+  outline: 2px solid var(--theme-accent-strong);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
