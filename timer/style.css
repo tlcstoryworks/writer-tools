@@ -126,7 +126,7 @@ button.primary {
 
 button.secondary { background: transparent; }
 
-button.danger { color: #f2c4c4; }
+button.danger { color: var(--theme-muted); border-color: var(--theme-muted); }
 
 .sound-controls {
   display: flex;
