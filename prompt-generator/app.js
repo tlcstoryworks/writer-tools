@@ -57,7 +57,7 @@
       const bank = promptBank.categories[category], prompts = [], promptRolls = [];
       for (let i = 0; i < count; i++) {
         const number = TLC_PROMPT_ENGINE.rollDie(100), prompt = bank[number - 1];
-        prompts.push({ ...prompt, kept:true, locked:false });
+        prompts.push({ ...prompt, kept:false, locked:false });
         promptRolls.push({ die:number, promptId:prompt.id });
       }
       return { category, countRoll:null, count, prompts, promptRolls };
