@@ -8,7 +8,7 @@
   --theme-accent-strong: #3f454c;
   --theme-track: #c9cdd2;
   --theme-border: rgba(37,40,44,.16);
-  --danger: #f2c4c4;
+  --danger: var(--theme-muted);
 }
 
 * { box-sizing: border-box; }
