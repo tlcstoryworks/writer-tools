@@ -1,13 +1,13 @@
 :root {
-  --theme-bg: #17131a;
-  --theme-panel: #241d29;
-  --theme-panel-hover: #2d2433;
-  --theme-text: #f7f1f5;
-  --theme-muted: #c6b8c5;
-  --theme-accent: #d7a9c9;
-  --theme-accent-strong: #efc8df;
-  --theme-track: #3a2e3d;
-  --theme-border: rgba(255,255,255,.09);
+  --theme-bg: #eceef0;
+  --theme-panel: #ffffff;
+  --theme-panel-hover: #e1e4e7;
+  --theme-text: #25282c;
+  --theme-muted: #555c64;
+  --theme-accent: #646b73;
+  --theme-accent-strong: #3f454c;
+  --theme-track: #c9cdd2;
+  --theme-border: rgba(37,40,44,.16);
 }
 
 * { box-sizing: border-box; }
