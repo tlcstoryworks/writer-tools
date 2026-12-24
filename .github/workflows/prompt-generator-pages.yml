@@ -1,0 +1,41 @@
+name: Deploy Prompt Generator Test Site
+
+on:
+  push:
+    branches:
+      - test/prompt-generator
+    paths:
+      - "prompt-generator/**"
+      - "index.html"
+      - "theme.css"
+      - "theme.js"
+      - ".github/workflows/prompt-generator-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Deploy test site
+        id: deployment
+        uses: actions/deploy-pages@v4
