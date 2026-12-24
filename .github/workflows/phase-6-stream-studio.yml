@@ -1,0 +1,26 @@
+name: Phase 6 Stream Studio tests
+
+on:
+  push:
+    branches:
+      - phase-6/event-controls-timer
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check prompt-generator-test/stream.js
+          node --check prompt-generator-test/event-engine.js
+      - name: Test event and timer engine
+        run: node --test prompt-generator-test/event-engine.test.js
