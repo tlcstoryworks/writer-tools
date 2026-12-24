@@ -89,6 +89,26 @@ function generateChallenge(options = {}) {
   };
 }
 
+function rerollPrompt(options = {}) {
+  const rng = options.rng || Math.random;
+  const promptBank = options.promptBank;
+  const category = options.category;
+  const excluded = new Set(options.excludeIds || []);
+  const bank = getCoreBank(promptBank, category);
+  const eligible = bank.filter(entry => !excluded.has(entry.id));
+  if (!eligible.length) throw new Error("No unused prompts remain in " + category + ".");
+  const rolls = [];
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const die = rollDie(100, rng);
+    rolls.push(die);
+    const prompt = bank[die - 1];
+    if (prompt && !excluded.has(prompt.id)) {
+      return { prompt: { ...prompt, kept: false, locked: false }, die, rolls };
+    }
+  }
+  throw new Error("Could not draw a new prompt after 100 rerolls.");
+}
+
 function validatePromptBank(promptBank) {
   const errors = [];
   const order = promptBank && promptBank.categoryOrder;
@@ -118,6 +138,7 @@ const TLC_PROMPT_ENGINE = {
   rollCategoryCount,
   rollCategories,
   generateChallenge,
+  rerollPrompt,
   validatePromptBank
 };
 
