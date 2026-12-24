@@ -57,3 +57,19 @@ OBS Browser Source / Streamlabs storage isolation can vary by setup. Test the vi
 - Add the display-only URL as a Browser Source.
 - Verify transparency, sizing, readable event banner, timer, and live prompt updates.
 - Confirm host controls and viewer stay synchronized in the actual streaming application.
+
+
+## Phase 6C — Prompt type picker
+
+The host can choose a challenge style before rolling:
+
+- Character spark: WHO, WHY, HOW
+- Setting spark: WHERE, WHEN, WHAT
+- Conflict spark: WHO, WHAT, WHY, HOW
+- Mystery / discovery: WHAT, WHERE, WHY, WHEN
+- Relationship spark: WHO, WHY, WHEN
+- Scene starter: WHO, WHAT, WHEN, WHERE
+- Full story mix: the original random 2–6 category dice rules
+- Custom mix: any selected combination of categories
+
+For recipe and custom challenges, each selected category can contribute 1–4 prompts. Changing a category or count switches the selection to Custom mix. The selected prompt type is displayed on the OBS viewer. Existing challenges are not changed when the picker is adjusted; settings apply to the next roll. The interactive OBS fallback includes the same picker.
