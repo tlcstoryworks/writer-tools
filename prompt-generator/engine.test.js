@@ -84,3 +84,26 @@ test("generated prompts retain permanent category-specific IDs", () => {
     });
   });
 });
+
+test("rerollPrompt avoids IDs already present in the same category", () => {
+  const result = require("./engine").rerollPrompt({
+    promptBank,
+    category: "WHO",
+    excludeIds: ["WHO-001"],
+    rng: sequenceRng([0, 0.01])
+  });
+  assert.deepEqual(result.rolls, [1, 2]);
+  assert.equal(result.die, 2);
+  assert.equal(result.prompt.id, "WHO-002");
+  assert.equal(result.prompt.kept, false);
+  assert.equal(result.prompt.locked, false);
+});
+
+test("rerollPrompt fails safely when every d100 result is excluded", () => {
+  assert.throws(() => require("./engine").rerollPrompt({
+    promptBank,
+    category: "WHO",
+    excludeIds: Array.from({length:100}, (_,i) => "WHO-" + String(i+1).padStart(3,"0")),
+    rng: () => 0
+  }), /Could not draw a new prompt/);
+});
