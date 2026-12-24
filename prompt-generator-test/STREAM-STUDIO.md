@@ -73,3 +73,19 @@ The host can choose a challenge style before rolling:
 - Custom mix: any selected combination of categories
 
 For recipe and custom challenges, each selected category can contribute 1–4 prompts. Changing a category or count switches the selection to Custom mix. The selected prompt type is displayed on the OBS viewer. Existing challenges are not changed when the picker is adjusted; settings apply to the next roll. The interactive OBS fallback includes the same picker.
+
+
+## Phase 7 — Unified monochrome design system
+
+The shared appearance system now defaults to **Silver**, with **Graphite** available as the dark monochrome preset. Both themes use the same neutral design tokens across the homepage, prompt generator, Stream Studio, timer, and countdown tools. Prompt categories remain distinct through six grayscale tones rather than pastel colors. High Contrast remains available as an accessibility preset.
+
+The Stream Studio viewer has also been tightened: reduced card padding, smaller prompt typography, and narrower spacing help more content fit into an OBS Browser Source while keeping text responsive. The interactive fallback retains usable controls and follows the same palette.
+
+### Phase 7 review checklist
+- Confirm Silver is the default on the homepage and each tool.
+- Open Appearance and switch to Graphite; confirm all surfaces, text, buttons, borders, and category accents remain monochrome.
+- Switch back to Silver and confirm the selection persists across pages.
+- Review all six category labels on light and dark backgrounds for readability.
+- Check the single-card, ingredient-grid, and rolling-reveal OBS layouts at common browser-source sizes.
+- Check the interactive fallback controls and event timer in both themes.
+- Verify timer and countdown tools inherit the same theme tokens.
