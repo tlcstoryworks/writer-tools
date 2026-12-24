@@ -23,7 +23,7 @@ test("timer start, pause, and reset preserve remaining time", () => {
 });
 
 test("timer formatting supports hours and rounds partial seconds up", () => {
-  assert.equal(event.formatTime(3600_001), "01:01:01");
+  assert.equal(event.formatTime(3600_001), "01:00:01");
   assert.equal(event.formatTime(1), "00:01");
 });
 
