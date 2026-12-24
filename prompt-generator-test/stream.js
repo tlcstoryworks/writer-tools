@@ -114,7 +114,7 @@
       if(document.activeElement!==$("event-title"))$("event-title").value=state.event.title;
       if(document.activeElement!==$("round-label"))$("round-label").value=state.event.roundLabel;
       const url=new URL("stream.html",location.href);url.search="viewer";$("viewer-url").textContent=url.href;
-      const fallback=new URL("stream.html",location.href);fallback.search="viewer&control=1";$("fallback-url").textContent=fallback.href;
+      const fallback=new URL("stream.html",location.href);fallback.search="";fallback.searchParams.set("viewer","");fallback.searchParams.set("control","1");$("fallback-url").textContent=fallback.href;$("fallback-link").href=fallback.href;
       $("stream-reveal").disabled=!state?.challenge||state.cursor>=totalPrompts()-1;
       $("stream-back").disabled=!state?.challenge||state.cursor<=0;
       $("stream-reroll").disabled=!current();
