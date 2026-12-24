@@ -139,3 +139,19 @@ body.stream-viewer-mode{background:transparent!important}.stream-viewer-mode .pg
 .viewer-grid { gap:10px; }
 @media(max-width:600px){.viewer-prompt{font-size:clamp(1.35rem,6vw,2.2rem)}.viewer-content{gap:10px}}
 body[data-theme="graphite"] .stream-host,body[data-theme="graphite"] .stream-viewer.interactive { background:var(--theme-panel); }
+
+/* Graphite OBS fallback: preserve readable text on dark viewer cards. */
+body[data-theme="graphite"].stream-viewer-mode .viewer-card {
+  color: var(--theme-text);
+  background: var(--theme-panel);
+  border-color: var(--theme-border);
+}
+body[data-theme="graphite"].stream-viewer-mode .viewer-card .viewer-category {
+  color: var(--category-color);
+}
+body[data-theme="graphite"].stream-viewer-mode .viewer-card .viewer-prompt {
+  color: var(--theme-text);
+}
+body[data-theme="graphite"].stream-viewer-mode .viewer-card .viewer-meta {
+  color: var(--theme-muted);
+}
