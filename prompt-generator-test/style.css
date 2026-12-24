@@ -1,6 +1,6 @@
 :root {
-  --pg-who:#454a50; --pg-what:#555c64; --pg-when:#666e77;
-  --pg-where:#777f88; --pg-why:#89919a; --pg-how:#9ba3ab;
+  --pg-who:#454a50; --pg-what:#4d545c; --pg-when:#555c64;
+  --pg-where:#5d656e; --pg-why:#656d76; --pg-how:#6f7780;
 }
 body { background:var(--theme-bg); color:var(--theme-text); }
 .pg-shell { width:min(1080px,92vw); margin:0 auto; padding:2rem 0 3rem; }
