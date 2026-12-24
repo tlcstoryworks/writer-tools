@@ -138,3 +138,48 @@ a:not(.tool-card):focus-visible {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+
+/* Action links inside tool information panels: button-like, theme-aware controls. */
+a.tool-action-link,
+a.tool-action-link:link,
+a.tool-action-link:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: .6rem .9rem;
+  border: 1px solid var(--theme-border);
+  border-radius: .65rem;
+  background: var(--theme-panel);
+  color: var(--theme-accent-strong) !important;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  text-underline-offset: .18em;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+a.tool-action-link:hover,
+a.tool-action-link:active {
+  background: var(--theme-panel-hover);
+  color: var(--theme-text) !important;
+  border-color: var(--theme-accent);
+  text-decoration: none;
+  box-shadow: 0 2px 7px rgba(0,0,0,.10);
+}
+
+a.tool-action-link:focus-visible {
+  color: var(--theme-text) !important;
+  outline: 2px solid var(--theme-accent-strong);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.tool-action-link { transition: none; }
+}
