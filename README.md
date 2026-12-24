@@ -47,6 +47,20 @@ Open it at:
 - `/countdown/?viewer` — transparent viewer/stream display
 - `/countdown/?embed` — interactive transparent embed
 
+### Project Tracker
+
+A local-first workspace for organizing writing projects without reading manuscript files.
+
+- Project details, goals, deadlines, and current tasks
+- Milestones, chapters, scenes, notes, and session history
+- Optional word and minute totals for logged sessions
+- JSON backup and import
+- Interactive embed and display-only viewer modes
+
+Open it at:
+
+- `/project-management/` — project workspace
+
 ### Word Tracker
 
 A manual word-count tracker for writers who want to log the words they add without giving the tool access to their manuscript.
@@ -69,6 +83,18 @@ Open it at:
 - `/word-tracker/?embed` — interactive transparent embed
 
 The tracker stores its project data locally in the browser. Appearance settings are shared across TLC Storyworks tools in the same browser, including theme colors, fonts, text size, and line spacing.
+
+### Master Prompt Generator (expanded test preview)
+
+A six-category writing prompt system with 600 core ingredients.
+
+- Dice-based and manual challenge generation
+- Keep, lock, reroll, reveal, and copy controls
+- Prompt categories: Who, What, When, Where, Why, and How
+- Stream Studio with host controls, OBS layouts, writing-event rounds, sprint timer, and prompt-type picker
+- Silver, Graphite, and High Contrast appearance presets
+
+The expanded version is available separately for testing at [the Prompt Generator test preview](https://tlcstoryworks.github.io/writer-tools/prompt-generator-test/). The public generator remains separate while the expanded version is reviewed.
 
 ### Book Page Generator (early MVP)
 
@@ -171,16 +197,17 @@ The project site will use the repository's GitHub Pages URL with relative links,
 ### Writing & Progress
 - [x] Word tracker
 - [x] Writing session / sprint tools
-- [ ] Project and progress tracker — on hold for review
-- [ ] Writing goals and deadlines — on hold with project tracker review
-- [ ] Writing log / session history — on hold with project tracker review
+- [x] Project and progress tracker — local-first Project Tracker
+- [x] Project goals and deadlines in Project Tracker
+- [x] Writing log / session history in Project Tracker
 - [ ] Optional gentle streak tracking
 - [x] Chapter tracker
 - [x] Scene tracker
 - [ ] Book / series tracker
 
 ### Prompts & Creative Tools
-- [ ] Prompt Generator / Prompt Deck — dice, card, or mixed generation using separate Who / What / When / Where / Why / How prompt pools
+- [x] Digital Prompt Generator — six Who / What / When / Where / Why / How prompt pools, 600 core prompts, dice and manual generation (expanded version in test preview)
+- [ ] Printable / physical Prompt Deck — future extension of the digital system
 - [ ] Character prompt generator
 - [ ] Scene prompt generator
 - [ ] Conflict generator
@@ -204,8 +231,8 @@ The project site will use the repository's GitHub Pages URL with relative links,
 - [ ] Session progress widget
 - [ ] Break / chat widget
 - [ ] Minimal stream display widgets
-- [ ] Copyable embed URLs / iframe snippets
-- [ ] OBS / Streamlabs display presets
+- [x] Embed modes and URL helpers for timer, countdown, and word tracker
+- [x] OBS / Streamlabs viewer modes for timer, countdown, word tracker, and Prompt Stream Studio
 
 ### Utilities & Accessibility
 - [ ] Random choice / dice / roll tools
@@ -213,7 +240,9 @@ The project site will use the repository's GitHub Pages URL with relative links,
 - [x] Countdown widget
 - [ ] Session notes
 - [ ] Large-text and low-stimulation display options
-- [ ] Reduced-motion and high-contrast options
+- [x] Reduced-motion support in shared theme system and major tools
+- [x] High Contrast appearance preset
+- [x] Site-wide Silver and Graphite monochrome presets
 - [ ] Additional keyboard, screen-reader, and touch testing
 
 ### Future / Physical Extensions
