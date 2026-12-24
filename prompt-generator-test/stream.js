@@ -16,7 +16,7 @@
   function flattened(){return (state?.challenge?.categories||[]).flatMap(g=>g.prompts.map((p)=>({...p,category:g.category})))}
   function current(){const all=flattened();return all[Math.min(state?.cursor||0,Math.max(0,all.length-1))]||null}
   function render(){
-    if(!isViewer){$("layout-select").value=state?.layout||"single";const url=new URL("stream.html",location.href);url.search="viewer";$("viewer-url").textContent=url.href;$("stream-reveal").disabled=!state?.challenge||state.cursor>=totalPrompts()-1;$("stream-back").disabled=!state?.challenge||state.cursor<=0;$("stream-reroll").disabled=!current();return;}
+    if(!isViewer){$("layout-select").value=state?.layout||"single";const url=new URL("stream.html",location.href);url.search="viewer";$("viewer-url").textContent=url.href;const fallback=new URL("stream.html",location.href);fallback.search="viewer&control=1";$("fallback-url").textContent=fallback.href;$("stream-reveal").disabled=!state?.challenge||state.cursor>=totalPrompts()-1;$("stream-back").disabled=!state?.challenge||state.cursor<=0;$("stream-reroll").disabled=!current();return;}
     const content=$("viewer-content");const challenge=state?.challenge;const all=flattened();
     if(!challenge||!all.length){content.innerHTML='<p class="viewer-empty">Waiting for the host to roll a challenge…</p>';}
     else if(state.layout==="grid"){
