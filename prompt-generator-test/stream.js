@@ -26,7 +26,7 @@
       content.innerHTML=p?'<article class="viewer-card" style="--category-color:'+colors[p.category]+'"><div class="viewer-category">'+p.category+'</div><div class="viewer-prompt">'+escapeHTML(p.prompt)+'</div><div class="viewer-meta">'+escapeHTML(p.id)+' · '+escapeHTML(p.subcategory)+'</div></article><div class="viewer-progress">'+(state.layout==="rolling"?(state.cursor+1)+' / '+all.length:'CHALLENGE INGREDIENT')+'</div>':'<p class="viewer-empty">Waiting for a prompt…</p>';
     }
     $("viewer-status").textContent=state?.challenge?state.challenge.categories.length+" categories · "+totalPrompts()+" ingredients":"";
-    if(interactive){$("fallback-controls").hidden=false;$("stream-viewer")?.classList.add("interactive");$("fallback-reveal").disabled=!challenge||state.cursor>=all.length-1;$("fallback-back").disabled=!challenge||state.cursor<=0;$("fallback-reroll").disabled=!current();}
+    if(interactive){$("fallback-controls").hidden=false;$("viewer-panel")?.classList.add("interactive");$("fallback-reveal").disabled=!challenge||state.cursor>=all.length-1;$("fallback-back").disabled=!challenge||state.cursor<=0;$("fallback-reroll").disabled=!current();}
   }
   function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
   function roll(){const challenge=TLC_PROMPT_ENGINE.generateChallenge({promptBank:bank});publish({version:1,layout:state?.layout||"single",challenge,cursor:0,updatedAt:Date.now()});if(!isViewer)$("stream-status").textContent="New challenge published to the viewer."}
