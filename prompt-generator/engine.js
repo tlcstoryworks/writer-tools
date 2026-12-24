@@ -112,13 +112,18 @@ function validatePromptBank(promptBank) {
   return errors;
 }
 
+const TLC_PROMPT_ENGINE = {
+  CATEGORY_ORDER,
+  rollDie,
+  rollCategoryCount,
+  rollCategories,
+  generateChallenge,
+  validatePromptBank
+};
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = {
-    CATEGORY_ORDER,
-    rollDie,
-    rollCategoryCount,
-    rollCategories,
-    generateChallenge,
-    validatePromptBank
-  };
+  module.exports = TLC_PROMPT_ENGINE;
+}
+if (typeof window !== "undefined") {
+  window.TLC_PROMPT_ENGINE = TLC_PROMPT_ENGINE;
 }
