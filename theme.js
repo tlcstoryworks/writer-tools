@@ -28,7 +28,7 @@
   const $ = id => document.getElementById(id);
   function load() {
     const pageDefault = document.body?.dataset.tool === "timer" ? TIMER_DEFAULT_THEME : DEFAULT_THEME;
-    try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved && saved.bg && saved.text && saved.accent) { if (saved.preset === "tlc" || saved.preset === "neutral") return { ...pageDefault }; if (saved.preset === "monochrome") return { ...PRESETS.graphite }; return { ...pageDefault, ...saved }; } }
+    try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved && saved.bg && saved.text && saved.accent) { if (["tlc","neutral","light","warm-neutral","cool-neutral","soft-gray","ink-paper"].includes(saved.preset)) return { ...pageDefault }; if (["dark","monochrome"].includes(saved.preset)) return { ...PRESETS.graphite }; return { ...pageDefault, ...saved }; } }
     catch {}
     return { ...pageDefault };
   }
