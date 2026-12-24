@@ -105,5 +105,5 @@ test("rerollPrompt fails safely when every d100 result is excluded", () => {
     category: "WHO",
     excludeIds: Array.from({length:100}, (_,i) => "WHO-" + String(i+1).padStart(3,"0")),
     rng: () => 0
-  }), /Could not draw a new prompt/);
+  }), /No unused prompts remain/);
 });
