@@ -52,7 +52,7 @@ test("duplicate category rolls are recorded and rerolled", () => {
 test("full generation follows category, count, then individual d100 rolls", () => {
   // d6=1 -> two categories; WHO then WHAT; d4=1 and 2;
   // WHO #1; WHAT #100 and #51.
-  const rng = sequenceRng([0, 0, 1 / 6, 0, 0.25, 0.999, 0.5]);
+  const rng = sequenceRng([0, 0, 1 / 6, 0, 0, 0.25, 0.999, 0.5]);
   const result = generateChallenge({ promptBank, rng });
   assert.equal(result.categoryCountRoll, 1);
   assert.equal(result.categoryCount, 2);
