@@ -8,6 +8,17 @@
   const CHANNEL = "tlc-prompt-stream-v1";
   const colors = {WHO:"var(--pg-who)",WHAT:"var(--pg-what)",WHEN:"var(--pg-when)",WHERE:"var(--pg-where)",WHY:"var(--pg-why)",HOW:"var(--pg-how)"};
   const Event = window.TLC_STREAM_EVENT;
+  const PROMPT_TYPES = {
+    character:{label:"Character spark",categories:["WHO","WHY","HOW"],description:"A person, their motivation, and the way they act."},
+    setting:{label:"Setting spark",categories:["WHERE","WHEN","WHAT"],description:"A place, a moment, and something that belongs there."},
+    conflict:{label:"Conflict spark",categories:["WHO","WHAT","WHY","HOW"],description:"A character, a problem, a motive, and a method."},
+    mystery:{label:"Mystery / discovery",categories:["WHAT","WHERE","WHY","WHEN"],description:"A clue or discovery, its location, and the questions around it."},
+    relationship:{label:"Relationship spark",categories:["WHO","WHY","WHEN"],description:"People, connections, and what brings them together or pulls them apart."},
+    scene:{label:"Scene starter",categories:["WHO","WHAT","WHEN","WHERE"],description:"A ready-to-write scene foundation."},
+    full:{label:"Full story mix",categories:[],description:"The original random 2–6 category dice roll, unchanged."},
+    custom:{label:"Custom mix",categories:[],description:"Choose any combination of ingredients yourself."}
+  };
+  const DEFAULT_COUNTS={WHO:1,WHAT:1,WHEN:1,WHERE:1,WHY:1,HOW:1};
   let bank = null, state = null, channel = null, tickHandle = null;
 
   function readState(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch{return null}}
@@ -20,6 +31,62 @@
     localStorage.setItem(KEY,JSON.stringify(state));
     if(channel)channel.postMessage(state);
     render();
+  }
+  function defaultPromptConfig(){return {type:"full",categories:["WHO","WHAT","WHEN","WHERE","WHY","HOW"],counts:{...DEFAULT_COUNTS}}}
+  function promptConfig(){return {...defaultPromptConfig(),...(state.promptConfig||{}),counts:{...DEFAULT_COUNTS,...(state.promptConfig?.counts||{})}}}
+  function pickerMarkup(){
+    const cfg=promptConfig();
+    const typeOptions=Object.entries(PROMPT_TYPES).map(([id,type])=>'<option value="'+id+'"'+(cfg.type===id?' selected':'')+'>'+type.label+'</option>').join("");
+    const categories=TLC_PROMPT_ENGINE.CATEGORY_ORDER.map(cat=>'<label class="picker-category"><input type="checkbox" data-picker-category="'+cat+'" '+(cfg.categories.includes(cat)?'checked':'')+'><strong>'+cat+'</strong><span class="picker-count">× <select aria-label="'+cat+' prompt count" data-picker-count="'+cat+'">'+[1,2,3,4].map(n=>'<option value="'+n+'"'+(Number(cfg.counts[cat])===n?' selected':'')+'>'+n+'</option>').join("")+'</select></span></label>').join("");
+    const description=PROMPT_TYPES[cfg.type]?.description||PROMPT_TYPES.custom.description;
+    return '<label class="picker-type-label">Prompt type<select data-picker-type>'+typeOptions+'</select></label><p class="picker-description" data-picker-description>'+description+'</p><fieldset class="picker-categories" aria-label="Choose ingredient categories">'+categories+'</fieldset>';
+  }
+  function renderPicker(){
+    for(const id of ["prompt-picker-host","prompt-picker-viewer"]){
+      const target=$(id);if(!target)continue;
+      if(!target.dataset.ready){target.innerHTML=pickerMarkup();target.dataset.ready="true";}
+      const cfg=promptConfig();
+      const type=target.querySelector("[data-picker-type]");
+      if(type&&document.activeElement!==type)type.value=cfg.type;
+      const desc=target.querySelector("[data-picker-description]");if(desc)desc.textContent=PROMPT_TYPES[cfg.type]?.description||PROMPT_TYPES.custom.description;
+      target.querySelectorAll("[data-picker-category]").forEach(input=>{if(document.activeElement!==input)input.checked=cfg.categories.includes(input.dataset.pickerCategory)});
+      target.querySelectorAll("[data-picker-count]").forEach(select=>{if(document.activeElement!==select)select.value=String(cfg.counts[select.dataset.pickerCount]||1)});
+    }
+  }
+  function attachPicker(targetId){
+    const target=$(targetId);if(!target)return;
+    target.addEventListener("change",event=>{
+      const cfg=promptConfig();const el=event.target;
+      if(el.matches("[data-picker-type]")){
+        cfg.type=el.value;
+        if(el.value==="full"){cfg.categories=[...TLC_PROMPT_ENGINE.CATEGORY_ORDER]}
+        else if(el.value!=="custom"){cfg.categories=[...PROMPT_TYPES[el.value].categories]}
+      }else if(el.matches("[data-picker-category]")){
+        cfg.categories=cfg.categories.filter(c=>c!==el.dataset.pickerCategory);
+        if(el.checked)cfg.categories.push(el.dataset.pickerCategory);
+        cfg.categories=TLC_PROMPT_ENGINE.CATEGORY_ORDER.filter(c=>cfg.categories.includes(c));
+        cfg.type="custom";
+      }else if(el.matches("[data-picker-count]")){
+        cfg.counts[el.dataset.pickerCount]=Number(el.value);
+        if(cfg.type==="full")cfg.type="custom";
+      }
+      publish({...state,promptConfig:cfg,updatedAt:Date.now()});
+    });
+  }
+  function generateConfiguredChallenge(){
+    const cfg=promptConfig();
+    if(cfg.type==="full")return TLC_PROMPT_ENGINE.generateChallenge({promptBank:bank});
+    if(!cfg.categories.length){$("stream-status")&&($("stream-status").textContent="Choose at least one ingredient category.");return null;}
+    const categories=cfg.categories.map(category=>{
+      const count=Math.max(1,Math.min(4,Number(cfg.counts[category])||1));
+      const entries=bank.categories[category];const prompts=[];const promptRolls=[];
+      for(let i=0;i<count;i++){
+        const die=TLC_PROMPT_ENGINE.rollDie(100);const prompt=entries[die-1];
+        prompts.push({...prompt,kept:false,locked:false});promptRolls.push({die,promptId:prompt.id});
+      }
+      return {category,countRoll:count,count,prompts,promptRolls};
+    });
+    return {schemaVersion:1,generatedAt:new Date().toISOString(),method:"picker",promptType:cfg.type,promptTypeLabel:PROMPT_TYPES[cfg.type]?.label||"Custom mix",categoryCount:categories.length,selectedCategories:[...cfg.categories],categories};
   }
   function totalPrompts(){return state?.challenge?.categories?.reduce((n,g)=>n+g.prompts.length,0)||0}
   function flattened(){return (state?.challenge?.categories||[]).flatMap(g=>g.prompts.map(p=>({...p,category:g.category})))}
@@ -41,7 +108,9 @@
   }
   function render(){
     renderTimer();
+    renderPicker();
     if(!isViewer){
+      attachPicker("prompt-picker-host");
       $("layout-select").value=state?.layout||"single";
       if(document.activeElement!==$("event-title"))$("event-title").value=state.event.title;
       if(document.activeElement!==$("round-label"))$("round-label").value=state.event.roundLabel;
@@ -58,7 +127,7 @@
       content.innerHTML='<div class="viewer-grid">'+challenge.categories.map(group=>'<article class="viewer-card" style="--category-color:'+colors[group.category]+'"><div class="viewer-category">'+group.category+'</div>'+group.prompts.map(p=>'<div class="viewer-prompt">'+escapeHTML(p.prompt)+'</div><div class="viewer-meta">'+escapeHTML(p.id)+' · '+escapeHTML(p.subcategory)+'</div>').join('<hr>')+'</article>').join('')+'</div>';
     }else{
       const p=current();
-      content.innerHTML=p?'<article class="viewer-card" style="--category-color:'+colors[p.category]+'"><div class="viewer-category">'+p.category+'</div><div class="viewer-prompt">'+escapeHTML(p.prompt)+'</div><div class="viewer-meta">'+escapeHTML(p.id)+' · '+escapeHTML(p.subcategory)+'</div></article><div class="viewer-progress">'+(state.layout==="rolling"?(state.cursor+1)+' / '+all.length:'CHALLENGE INGREDIENT')+'</div>':'<p class="viewer-empty">Waiting for a prompt…</p>';
+      content.innerHTML=(challenge.promptTypeLabel?'<div class="viewer-progress">'+escapeHTML(challenge.promptTypeLabel.toUpperCase())+'</div>':'')+(p?'<article class="viewer-card" style="--category-color:'+colors[p.category]+'"><div class="viewer-category">'+p.category+'</div><div class="viewer-prompt">'+escapeHTML(p.prompt)+'</div><div class="viewer-meta">'+escapeHTML(p.id)+' · '+escapeHTML(p.subcategory)+'</div></article><div class="viewer-progress">'+(state.layout==="rolling"?(state.cursor+1)+' / '+all.length:'CHALLENGE INGREDIENT')+'</div>':'<p class="viewer-empty">Waiting for a prompt…</p>');
     }
     $("viewer-status").textContent=state?.challenge?state.challenge.categories.length+" categories · "+totalPrompts()+" ingredients":"";
     if(interactive){
@@ -69,7 +138,7 @@
     }
   }
   function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-  function roll(){const challenge=TLC_PROMPT_ENGINE.generateChallenge({promptBank:bank});publish({...state,challenge,cursor:0,updatedAt:Date.now()});if(!isViewer)$("stream-status").textContent="New challenge published to the viewer."}
+  function roll(){const challenge=generateConfiguredChallenge();if(!challenge)return;publish({...state,challenge,cursor:0,updatedAt:Date.now()});if(!isViewer)$("stream-status").textContent="New "+(challenge.promptTypeLabel||"Full story mix")+" challenge published to the viewer."}
   function reveal(delta){if(!state?.challenge)return;const max=totalPrompts()-1;publish({...state,cursor:Math.max(0,Math.min(max,state.cursor+delta)),updatedAt:Date.now()})}
   function reroll(){
     const p=current();if(!p)return;
@@ -137,6 +206,7 @@
     const errors=TLC_PROMPT_ENGINE.validatePromptBank(bank);
     if(errors.length)throw new Error(errors.join(" "));
     state=normalize(readState()||{version:1,layout:"single",challenge:null,cursor:0});
+    if(!state.promptConfig)state.promptConfig=defaultPromptConfig();
     if(!["single","grid","rolling"].includes(state.layout))state.layout="single";
     if("BroadcastChannel" in window){channel=new BroadcastChannel(CHANNEL);channel.onmessage=e=>{if(e.data){state=normalize(e.data);render()}}}
     window.addEventListener("storage",e=>{if(e.key===KEY){state=normalize(readState()||{});render()}});
@@ -158,9 +228,10 @@
       $("start-round").addEventListener("click",startRound);$("next-round").addEventListener("click",nextRound);$("end-event").addEventListener("click",endEvent);
       $("timer-preset").addEventListener("change",()=>{$("custom-duration-wrap").hidden=$("timer-preset").value!=="custom"});
       $("apply-duration").addEventListener("click",applyDuration);$("timer-start").addEventListener("click",startTimer);$("timer-pause").addEventListener("click",pauseTimer);$("timer-reset").addEventListener("click",resetTimer);
-      $("stream-status").textContent="600 Core prompts loaded. Stream and event controls are ready.";
+      $("stream-status").textContent="600 Core prompts loaded. Prompt picker, stream, and event controls are ready.";
       $("event-status").textContent=state.event.active?"Session active · "+state.event.roundLabel:"Set up a round, then start the timer when everyone is ready.";
     }else if(interactive){
+      attachPicker("prompt-picker-viewer");
       $("fallback-roll").addEventListener("click",roll);$("fallback-reveal").addEventListener("click",()=>reveal(1));$("fallback-back").addEventListener("click",()=>reveal(-1));$("fallback-reroll").addEventListener("click",reroll);$("fallback-reset").addEventListener("click",reset);
     }
     tickHandle=window.setInterval(tick,250);
