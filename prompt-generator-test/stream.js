@@ -75,7 +75,7 @@
   }
   function generateConfiguredChallenge(){
     const cfg=promptConfig();
-    if(cfg.type==="full")return TLC_PROMPT_ENGINE.generateChallenge({promptBank:bank});
+    if(cfg.type==="full")return {...TLC_PROMPT_ENGINE.generateChallenge({promptBank:bank}),promptType:"full",promptTypeLabel:"Full story mix"};
     if(!cfg.categories.length){$("stream-status")&&($("stream-status").textContent="Choose at least one ingredient category.");return null;}
     const categories=cfg.categories.map(category=>{
       const count=Math.max(1,Math.min(4,Number(cfg.counts[category])||1));
