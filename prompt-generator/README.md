@@ -4,6 +4,8 @@ A six-category, dice-driven writing prompt tool built around the TLC Storyworks 
 
 ## Current test build
 
+This branch includes an automated GitHub Pages deployment workflow for the test build.
+
 The test branch is `test/prompt-generator`. The standalone interface lives at `/prompt-generator/` when the repository is served as a static site.
 
 The generator loads the canonical `data/prompts.json` bank and validates the six Core 100 lists before enabling generation. The Core prompt IDs are permanent; the UI never renumbers or edits the source bank.
