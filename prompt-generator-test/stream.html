@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Host controls and OBS display for the TLC Storyworks Master Prompt Generator.">
+  <title>Prompt Generator · Stream Studio · TLC Storyworks</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stream.css">
+</head>
+<body data-tool="prompt-generator">
+  <main class="pg-shell stream-shell">
+    <header class="pg-header">
+      <a class="back-link" href="./">← Prompt Generator</a>
+      <p class="eyebrow">TLC Storyworks · Writer Tools · TEST PREVIEW</p>
+      <h1>Prompt Stream Studio</h1>
+      <p class="intro" id="stream-intro">Host controls and OBS-ready prompt displays.</p>
+    </header>
+    <section id="host-panel" class="stream-host" aria-labelledby="host-heading">
+      <div class="panel-heading"><div><p class="eyebrow">Stream session</p><h2 id="host-heading">Host controls</h2></div><span class="dice-mark" aria-hidden="true">✦</span></div>
+      <div class="stream-toolbar">
+        <label>Display layout
+          <select id="layout-select"><option value="single">Single Prompt Card</option><option value="grid">Ingredient Grid</option><option value="rolling">Rolling Reveal</option></select>
+        </label>
+        <button id="open-viewer" class="secondary-button" type="button">Open OBS viewer ↗</button>
+      </div>
+      <div class="stream-actions">
+        <button id="stream-roll" class="primary-button" type="button">Roll a challenge</button>
+        <button id="stream-reveal" class="secondary-button" type="button" disabled>Reveal next</button>
+        <button id="stream-back" class="secondary-button" type="button" disabled>Previous</button>
+        <button id="stream-reroll" class="secondary-button" type="button" disabled>Reroll current</button>
+        <button id="stream-reset" class="secondary-button" type="button">Reset display</button>
+      </div>
+      <p id="stream-status" class="status" role="status" aria-live="polite">Loading the prompt bank…</p>
+      <div class="stream-links">
+        <p><strong>OBS Browser Source</strong></p>
+        <code id="viewer-url"></code>
+        <button id="copy-viewer" class="prompt-action" type="button">Copy viewer URL</button>
+        <p class="helper-text">Use the viewer URL as an OBS or Streamlabs Browser Source. Keep this page open as your host control room.</p>
+      </div>
+    </section>
+    <section id="viewer-panel" class="stream-viewer" aria-label="Prompt display" hidden>
+      <div class="viewer-brand"><span>TLC STORYWORKS</span><span>MASTER PROMPT GENERATOR</span></div>
+      <div id="viewer-content" class="viewer-content"><p class="viewer-empty">Waiting for the host to roll a challenge…</p></div>
+      <div id="fallback-controls" class="fallback-controls" hidden>
+        <button id="fallback-roll" type="button" class="primary-button">Roll challenge</button>
+        <button id="fallback-reveal" type="button" class="secondary-button" disabled>Reveal next</button>
+        <button id="fallback-back" type="button" class="secondary-button" disabled>Previous</button>
+        <button id="fallback-reroll" type="button" class="secondary-button" disabled>Reroll current</button>
+        <button id="fallback-reset" type="button" class="secondary-button">Reset</button>
+      </div>
+      <p id="viewer-status" class="viewer-status" aria-live="polite"></p>
+    </section>
+    <footer class="pg-footer"><a href="./">TLC Storyworks Master Prompt Generator</a><span>Made for stories, not rules.</span></footer>
+  </main>
+  <script src="engine.js"></script>
+  <script src="stream.js"></script>
+</body>
+</html>
