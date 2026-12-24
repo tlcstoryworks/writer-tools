@@ -39,7 +39,7 @@
     state=readState()||{version:1,layout:"single",challenge:null,cursor:0};if(!["single","grid","rolling"].includes(state.layout))state.layout="single";
     if("BroadcastChannel" in window){channel=new BroadcastChannel(CHANNEL);channel.onmessage=e=>{if(e.data){state=e.data;render()}}}
     window.addEventListener("storage",e=>{if(e.key===KEY){state=readState();render()}});
-    if(isViewer){$("host-panel").hidden=true;$("viewer-panel").hidden=false;$("stream-intro").textContent=interactive?"Interactive OBS fallback · use the controls below the display.":"OBS viewer · display only.";}
+    if(isViewer){document.body.classList.add("stream-viewer-mode");$("host-panel").hidden=true;$("viewer-panel").hidden=false;$("stream-intro").textContent=interactive?"Interactive OBS fallback · use the controls below the display.":"OBS viewer · display only.";}
     else {$("viewer-panel").hidden=true;$("host-panel").hidden=false;$("stream-intro").textContent="Keep this page open to manage the challenge shown in your OBS Browser Source.";}
     render();
     if(!isViewer){
