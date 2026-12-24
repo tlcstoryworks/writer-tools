@@ -110,3 +110,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--theme-heading-font-family); }
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+/* Keep the appearance control out of embedded viewer output. */
+.stream-viewer-mode .theme-button, body.viewer .theme-button, body.embed .theme-button { display:none !important; }
