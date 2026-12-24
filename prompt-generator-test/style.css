@@ -1,6 +1,6 @@
 :root {
-  --pg-who:#c9a4df; --pg-what:#e4b6a5; --pg-when:#a9c6e5;
-  --pg-where:#a8cdbb; --pg-why:#e5c38b; --pg-how:#d6a9bb;
+  --pg-who:#454a50; --pg-what:#555c64; --pg-when:#666e77;
+  --pg-where:#777f88; --pg-why:#89919a; --pg-how:#9ba3ab;
 }
 body { background:var(--theme-bg); color:var(--theme-text); }
 .pg-shell { width:min(1080px,92vw); margin:0 auto; padding:2rem 0 3rem; }
@@ -86,3 +86,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 }
 
 .preview-notice { display:inline-block; margin:.8rem 0 0; padding:.35rem .7rem; border:1px solid var(--theme-accent); border-radius:999px; color:var(--theme-accent-strong); font-size:.82rem; font-weight:700; }
+
+
+/* Phase 7 · neutral category shades */
+body[data-theme="graphite"] {
+  --pg-who:#f0f1f2; --pg-what:#dfe2e5; --pg-when:#cbd0d5;
+  --pg-where:#b7bdc4; --pg-why:#a3aab2; --pg-how:#8f979f;
+}
