@@ -19,6 +19,7 @@
     </header>
     <section id="host-panel" class="stream-host" aria-labelledby="host-heading">
       <div class="panel-heading"><div><p class="eyebrow">Stream session</p><h2 id="host-heading">Host controls</h2></div><span class="dice-mark" aria-hidden="true">✦</span></div>
+      <section class="prompt-picker" aria-labelledby="picker-heading"><div class="picker-heading"><div><p class="eyebrow">Challenge setup</p><h2 id="picker-heading">Prompt type & ingredients</h2></div><span class="event-spark" aria-hidden="true">✦</span></div><div id="prompt-picker-host" class="picker-controls"></div><p class="helper-text">Choose a challenge style, then fine-tune its ingredients. Full story mix keeps the original dice rules.</p></section>
       <div class="stream-toolbar">
         <label>Display layout
           <select id="layout-select"><option value="single">Single Prompt Card</option><option value="grid">Ingredient Grid</option><option value="rolling">Rolling Reveal</option></select>
@@ -87,6 +88,7 @@
       </section>
       <div id="viewer-content" class="viewer-content"><p class="viewer-empty">Waiting for the host to roll a challenge…</p></div>
       <div id="fallback-controls" class="fallback-controls" hidden>
+        <section class="prompt-picker viewer-picker" aria-label="Prompt challenge setup"><div id="prompt-picker-viewer" class="picker-controls"></div></section>
         <button id="fallback-roll" type="button" class="primary-button">Roll challenge</button>
         <button id="fallback-reveal" type="button" class="secondary-button" disabled>Reveal next</button>
         <button id="fallback-back" type="button" class="secondary-button" disabled>Previous</button>
