@@ -110,7 +110,6 @@
     renderTimer();
     renderPicker();
     if(!isViewer){
-      attachPicker("prompt-picker-host");
       $("layout-select").value=state?.layout||"single";
       if(document.activeElement!==$("event-title"))$("event-title").value=state.event.title;
       if(document.activeElement!==$("round-label"))$("round-label").value=state.event.roundLabel;
@@ -219,6 +218,7 @@
     }
     render();
     if(!isViewer){
+      attachPicker("prompt-picker-host");
       $("layout-select").addEventListener("change",e=>setLayout(e.target.value));
       $("stream-roll").addEventListener("click",roll);$("stream-reveal").addEventListener("click",()=>reveal(1));$("stream-back").addEventListener("click",()=>reveal(-1));$("stream-reroll").addEventListener("click",reroll);$("stream-reset").addEventListener("click",reset);
       $("open-viewer").addEventListener("click",()=>window.open(new URL("stream.html?viewer",location.href).href,"_blank","noopener"));
