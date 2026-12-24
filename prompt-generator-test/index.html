@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A flexible six-category writing prompt generator from TLC Storyworks.">
+  <title>Master Prompt Generator · Test Preview · TLC Storyworks</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-tool="prompt-generator">
+  <main class="pg-shell">
+    <header class="pg-header">
+      <a class="back-link" href="../">← Writing Tools</a>
+      <p class="eyebrow">TLC Storyworks · Writer Tools · TEST PREVIEW</p>
+      <h1>Master Prompt Generator</h1>
+      <p class="preview-notice">Test preview — this version is separate from the live generator.</p>
+      <p class="intro">Six kinds of story ingredients. Hundreds of ways to bring them together. Roll the dice, build your own combination, and see where the prompts take you.</p>
+      <div class="bank-meta"><span><strong>600</strong> Core prompts</span><span>6 categories</span><span>Writer chooses the story</span></div>
+    </header>
+
+    <section class="generator-panel" aria-labelledby="build-heading">
+      <div class="panel-heading">
+        <div><p class="eyebrow">Make something unexpected</p><h2 id="build-heading">Build a prompt challenge</h2></div>
+        <span class="dice-mark" aria-hidden="true">⚄</span>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Generation method">
+        <button type="button" class="mode-button active" data-mode="dice" aria-pressed="true">⚄ Roll the dice</button>
+        <button type="button" class="mode-button" data-mode="manual" aria-pressed="false">✦ Build it myself</button>
+      </div>
+
+      <section id="dice-panel" class="method-panel">
+        <p>Let the original dice rules decide how many categories appear, which ones you get, and how many ingredients each contributes.</p>
+        <button type="button" id="roll-button" class="primary-button">Roll everything <span aria-hidden="true">↗</span></button>
+      </section>
+
+      <section id="manual-panel" class="method-panel" hidden>
+        <p>Choose the ingredients you want to work with. You can mix deliberate choices with a little randomness.</p>
+        <div id="category-choices" class="category-choices"></div>
+        <div class="manual-footer">
+          <p id="manual-hint" class="helper-text">Choose at least one category to begin.</p>
+          <button type="button" id="build-button" class="primary-button">Build my challenge <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
+    </section>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-heading" hidden>
+      <div class="results-heading">
+        <div><p class="eyebrow">Your ingredients</p><h2 id="results-heading">A new challenge</h2><p id="result-summary" class="result-summary"></p></div>
+        <div class="result-actions">
+          <button type="button" id="reroll-unkept-button" class="secondary-button">Reroll unkept</button>
+          <button type="button" id="copy-button" class="secondary-button">Copy challenge</button>
+          <button type="button" id="new-button" class="secondary-button">New challenge</button>
+        </div>
+      </div>
+      <div id="results-grid" class="results-grid"></div>
+      <details class="roll-details">
+        <summary>Show the dice rolls</summary>
+        <div id="roll-log" class="roll-log"></div>
+      </details>
+      <p class="creative-note">These are story ingredients, not instructions. Interpret them literally, metaphorically, or sideways. The story is yours to make.</p>
+    </section>
+
+    <footer class="pg-footer"><a href="../">TLC Storyworks Writing Tools</a><span>Made for stories, not rules.</span></footer>
+  </main>
+  <script src="../theme.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
