@@ -22,7 +22,7 @@
     else if(state.layout==="grid"){
       content.innerHTML='<div class="viewer-grid">'+challenge.categories.map(group=>'<article class="viewer-card" style="--category-color:'+colors[group.category]+'"><div class="viewer-category">'+group.category+'</div>'+group.prompts.map(p=>'<div class="viewer-prompt">'+escapeHTML(p.prompt)+'</div><div class="viewer-meta">'+escapeHTML(p.id)+' · '+escapeHTML(p.subcategory)+'</div>').join('<hr>')+'</article>').join('')+'</div>';
     }else{
-      const p=state.layout==="rolling"?current():all[0];
+      const p=current();
       content.innerHTML=p?'<article class="viewer-card" style="--category-color:'+colors[p.category]+'"><div class="viewer-category">'+p.category+'</div><div class="viewer-prompt">'+escapeHTML(p.prompt)+'</div><div class="viewer-meta">'+escapeHTML(p.id)+' · '+escapeHTML(p.subcategory)+'</div></article><div class="viewer-progress">'+(state.layout==="rolling"?(state.cursor+1)+' / '+all.length:'CHALLENGE INGREDIENT')+'</div>':'<p class="viewer-empty">Waiting for a prompt…</p>';
     }
     $("viewer-status").textContent=state?.challenge?state.challenge.categories.length+" categories · "+totalPrompts()+" ingredients":"";
