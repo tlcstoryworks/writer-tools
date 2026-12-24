@@ -55,3 +55,69 @@ body.stream-viewer-mode{background:transparent!important}.stream-viewer-mode .pg
 .stream-viewer-mode .viewer-picker .picker-category strong,.stream-viewer-mode .viewer-picker .picker-count{color:#fff}
 .stream-viewer-mode .viewer-picker select{color:#fff;background:#34283f}
 @media(max-width:650px){.picker-categories,.viewer-picker .picker-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Phase 6C contrast pass — readable over both dark and light stream backgrounds */
+.stream-viewer-mode .viewer-brand {
+  color: #fff;
+  opacity: 1;
+  text-shadow: 0 2px 8px rgba(0,0,0,.85);
+}
+.stream-viewer-mode .viewer-progress,
+.stream-viewer-mode .viewer-status {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: .35rem .7rem;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  background: rgba(25,18,32,.92);
+  color: #fff;
+  opacity: 1;
+}
+.stream-viewer-mode .viewer-card {
+  color: #241d29;
+  background: rgba(255,255,255,.97);
+  border-color: rgba(55,35,65,.22);
+  box-shadow: 0 14px 38px rgba(0,0,0,.28);
+}
+.stream-viewer-mode .viewer-card .viewer-category {
+  color: #593b62;
+}
+.stream-viewer-mode .viewer-card .viewer-prompt {
+  color: #241d29;
+}
+.stream-viewer-mode .viewer-card .viewer-meta {
+  color: #514657;
+  opacity: 1;
+}
+.stream-viewer-mode .viewer-empty {
+  display: inline-block;
+  justify-self: center;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 16px;
+  background: rgba(25,18,32,.94);
+  color: #fff;
+  opacity: 1;
+  text-shadow: none;
+}
+.stream-viewer-mode .viewer-picker {
+  color: #fff;
+  border-color: rgba(255,255,255,.28);
+  box-shadow: 0 10px 28px rgba(0,0,0,.24);
+}
+.stream-viewer-mode .viewer-picker .picker-description,
+.stream-viewer-mode .viewer-picker .picker-type-label,
+.stream-viewer-mode .viewer-picker .picker-count {
+  color: #f4eaf6;
+}
+.stream-viewer-mode .viewer-picker select {
+  color: #fff;
+  background: #34283f;
+  border-color: #a58baa;
+}
+.stream-viewer-mode .fallback-controls button {
+  text-shadow: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,.28);
+}
