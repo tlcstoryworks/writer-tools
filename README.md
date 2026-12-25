@@ -183,7 +183,27 @@ The project site will use the repository's GitHub Pages URL with relative links,
 
 ## Roadmap
 
+Status key:
+
+- **Complete** — implemented and available in the main project.
+- **In progress** — actively being built, refined, or tested.
+- **Next** — the next useful work after the current in-progress items.
+- **Planned** — accepted direction, but not yet scheduled or underway.
+- **Playtesting** — an early build exists and is being tried before broader release.
+
+### Current development
+
+| Workstream | Status | Current stage |
+|---|---|---|
+| Master Prompt Generator | **In progress** | Phases 1–5 are complete. Phase 6 Stream Studio upgrades are implemented in the test preview and are being refined; Phase 7 monochrome styling is rolled out across the site, with visual and OBS review still to do. |
+| Shared design system | **In progress** | Silver is the default, with Graphite and High Contrast presets. Site-wide styling and link-readability fixes are in place; remaining work is visual, responsive, keyboard, and assistive-technology review. |
+| Project Tracker | **Complete · ongoing refinement** | Local-first project workspace with goals, deadlines, milestones, chapters, scenes, notes, session history, backup/import, and viewer/embed modes. |
+| Book Page Generator | **Playtesting** | Early browser-based MVP is available; continue layout, typography, overflow, and export review. |
+| Writing-game crawls | **Playtesting** | Early prototypes are available for The Midnight Train and The Lost Woods. |
+| Documentation | **Next** | Expand practical setup guidance for OBS/Streamlabs, embeds, and customization. |
+
 ### Foundation
+
 - [x] Move the timer into its own tool directory
 - [x] Create a toolbox landing page
 - [x] Add viewer and embed URL modes
@@ -192,21 +212,31 @@ The project site will use the repository's GitHub Pages URL with relative links,
 - [x] Theme presets and configurable colors
 - [x] Configurable fonts and typography
 - [x] Shared embed/display infrastructure
-- [ ] Documentation for stream software and embeds
+- [ ] **Next:** Documentation for stream software and embeds
 
 ### Writing & Progress
+
 - [x] Word tracker
 - [x] Writing session / sprint tools
 - [x] Project and progress tracker — local-first Project Tracker
 - [x] Project goals and deadlines in Project Tracker
 - [x] Writing log / session history in Project Tracker
-- [ ] Optional gentle streak tracking
 - [x] Chapter tracker
 - [x] Scene tracker
+- [ ] Optional gentle streak tracking
 - [ ] Book / series tracker
 
 ### Prompts & Creative Tools
-- [x] Digital Prompt Generator — six Who / What / When / Where / Why / How prompt pools, 600 core prompts, dice and manual generation (expanded version in test preview)
+
+- [x] Digital Prompt Generator — six Who / What / When / Where / Why / How prompt pools, 600 core prompts, dice and manual generation
+- [x] Phase 1 — Core prompt bank and permanent prompt IDs
+- [x] Phase 2 — Dice-based generation engine
+- [x] Phase 3 — Standalone generator and manual prompt building
+- [x] Phase 4 — Keep, lock, reroll, and reveal controls
+- [x] Phase 5 — Stream Studio display layouts and host controls
+- [ ] **In progress · Phase 6** — Stream Studio event controls, sprint timer, prompt-type picker, host controls, and interactive OBS fallback; continue integration and usability testing
+- [ ] **In progress · Phase 7** — Unified Silver / Graphite / High Contrast design system, grayscale category distinctions, readable link states, and cross-tool styling review
+- [ ] **Next:** Complete visual and OBS review of the expanded Prompt Generator test preview before considering changes to the public generator
 - [ ] Printable / physical Prompt Deck — future extension of the digital system
 - [ ] Character prompt generator
 - [ ] Scene prompt generator
@@ -216,38 +246,47 @@ The project site will use the repository's GitHub Pages URL with relative links,
 - [ ] Writing challenge generator
 - [ ] Book Page Generator — early browser-based MVP available for testing: [open the prototype](https://tlcstoryworks.github.io/writer-tools/book-page/)
 
+The expanded Prompt Generator is available separately for testing at [the Prompt Generator test preview](https://tlcstoryworks.github.io/writer-tools/prompt-generator-test/). The public generator remains separate while the expanded version is reviewed.
+
 ### Challenges & Community
+
 - [ ] Challenge builder
 - [ ] Challenge tracker
 - [ ] Calendar / challenge progress view
 - [ ] Submission and external-link tracking
 - [ ] Writing game toolkit
-- [ ] Customizable crawl/adventure-style writing games — early prototypes are now in playtesting: [The Midnight Train](https://tlcstoryworks.github.io/writer-tools/prototype/crawl/) and [The Lost Woods](https://tlcstoryworks.github.io/writer-tools/prototype/crawl/lost-woods/)
+- [ ] Customizable crawl/adventure-style writing games — early prototypes are in playtesting: [The Midnight Train](https://tlcstoryworks.github.io/writer-tools/prototype/crawl/) and [The Lost Woods](https://tlcstoryworks.github.io/writer-tools/prototype/crawl/lost-woods/)
 - [ ] Shareable game configurations
 
 ### Stream & Embed Widgets
+
+- [x] Embed modes and URL helpers for timer, countdown, and word tracker
+- [x] OBS / Streamlabs viewer modes for timer, countdown, word tracker, and Prompt Stream Studio
+- [x] Prompt Stream Studio host controls, event rounds, and writing sprint timer in the test preview
 - [ ] Current activity widget
 - [ ] Writing goal widget
 - [ ] Session progress widget
 - [ ] Break / chat widget
-- [ ] Minimal stream display widgets
-- [x] Embed modes and URL helpers for timer, countdown, and word tracker
-- [x] OBS / Streamlabs viewer modes for timer, countdown, word tracker, and Prompt Stream Studio
+- [ ] Additional minimal stream display widgets
 
 ### Utilities & Accessibility
-- [ ] Random choice / dice / roll tools
-- [ ] Writing math and conversion tools
+
 - [x] Countdown widget
-- [ ] Session notes
-- [ ] Large-text and low-stimulation display options
-- [x] Reduced-motion support in shared theme system and major tools
+- [x] Reduced-motion support in the shared theme system and major tools
 - [x] High Contrast appearance preset
 - [x] Site-wide Silver and Graphite monochrome presets
-- [ ] Additional keyboard, screen-reader, and touch testing
+- [ ] Session notes
+- [ ] Random choice / dice / roll tools
+- [ ] Writing math and conversion tools
+- [ ] Large-text and low-stimulation display options
+- [ ] **Next:** Additional keyboard, screen-reader, touch, and responsive testing across tools
 
 ### Future / Physical Extensions
+
 - [ ] Design Prompt Deck data so digital cards can also support future printable/physical decks
 - [ ] Explore printable Prompt Deck exports once the digital system is established
+- [ ] Story utilities and additional creative-workflow tools
+
 
 ## License
 
