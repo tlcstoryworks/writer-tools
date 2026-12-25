@@ -64,10 +64,16 @@ Preset placement is the first release. Scale, opacity, rotation, duplicate, and 
 - Built-in assets are shipped with the site and do not require an upload.
 - Do not upload manuscript text or user artwork to a server.
 
+## Initial working catalog
+
+The first integrated catalog is stored in `catalog.json`. It currently contains the first five uploaded Rawpixel assets from Botanical, Christmas, Horror, and Romance. Rawpixel item URLs are intentionally marked pending until the exact item pages and license terms are verified. The interface links to Rawpixel in the meantime and displays the pending status rather than implying that item-level attribution is complete.
+
+The first browser implementation provides collection filtering, image selection, placement presets, opacity, canvas rendering, and PNG export integration. The first pass supports one selected decoration at a time; multiple layered assets, scaling/rotation, temporary uploads, and IndexedDB storage remain later enhancements.
+
 ## Suggested build order
 
 1. Finalize collection taxonomy, metadata rules, placement vocabulary, and source/rights checklist.
-2. Implement the decoration data model and canvas renderer (preview and PNG export must use the same composition).
+2. Implement the decoration data model and canvas renderer (preview and PNG export must use the same composition). **Initial single-decoration renderer and catalog are now in progress/implemented.**
 3. Build the collection picker, asset browsing, design recommendations, and attribution display.
 4. Add temporary uploads and basic asset validation.
 5. Add placement presets and editing controls (scale, opacity, rotation, duplicate, remove, layer order).
