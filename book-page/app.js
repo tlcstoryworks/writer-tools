@@ -148,6 +148,25 @@
     const select=$("artwork");
     if(!gallery || !select) return;
     gallery.replaceChildren();
+    const noneSection=document.createElement("section");
+    noneSection.className="artwork-gallery-group";
+    const noneGrid=document.createElement("div");
+    noneGrid.className="artwork-thumb-grid";
+    const noneButton=document.createElement("button");
+    noneButton.type="button";
+    noneButton.className="artwork-thumb";
+    noneButton.dataset.artwork="none";
+    noneButton.setAttribute("aria-pressed",String(select.value==="none"));
+    noneButton.setAttribute("aria-label","Choose no artwork");
+    const nonePreview=document.createElement("span");
+    nonePreview.className="artwork-none-preview";
+    nonePreview.textContent="No background";
+    const noneName=document.createElement("span");
+    noneName.textContent="No artwork";
+    noneButton.append(nonePreview,noneName);
+    noneGrid.appendChild(noneButton);
+    noneSection.appendChild(noneGrid);
+    gallery.appendChild(noneSection);
     for(const group of select.querySelectorAll("optgroup")) {
       const section=document.createElement("section");
       section.className="artwork-gallery-group";
