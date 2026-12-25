@@ -14,8 +14,12 @@
   const styles = {
     neutral:{paper:"#f8f5ee",ink:"#292724"},
     classic:{paper:"#f4ecd9",ink:"#30291f"},
+    classicPulp:{paper:"#ead9b8",ink:"#493326"},
     modern:{paper:"#ffffff",ink:"#202020"},
+    modernSlate:{paper:"#eef1f3",ink:"#34404b"},
     dark:{paper:"#211f25",ink:"#f1e9df"},
+    gothicCathedral:{paper:"#292630",ink:"#e9e0d1"},
+    romanceRose:{paper:"#f2dfe1",ink:"#71394f"},
     mysteryParchment:{paper:"#eee4cf",ink:"#26364a"},
     mysteryNoir:{paper:"#202a35",ink:"#f2eadb"},
     horrorCrimson:{paper:"#281d22",ink:"#f0d9d4"},
