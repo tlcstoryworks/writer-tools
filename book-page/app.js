@@ -134,19 +134,82 @@
       ctx.beginPath(); ctx.moveTo(width/2-75,inset+27); ctx.lineTo(width/2+75,inset+27); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(width/2-75,height-inset-27); ctx.lineTo(width/2+75,height-inset-27); ctx.stroke();
     } else if(design==="botanical") {
-      ctx.globalAlpha=.55; ctx.lineWidth=2;
+      ctx.globalAlpha=.58; ctx.lineWidth=2;
       ctx.strokeRect(inset,inset,width-inset*2,height-inset*2);
+      // Botanical corners use a mix of drawn vines and ornamental Unicode dingbats.
       for(const sx of [1,-1]) for(const sy of [1,-1]) {
         const x=sx===1?inset:width-inset, y=sy===1?inset:height-inset;
         ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
-        ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(10,42,45,48,64,76); ctx.stroke();
-        for(let i=0;i<3;i++) {
-          const lx=13+i*16, ly=19+i*17;
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(12,38,46,45,78,92); ctx.stroke();
+        for(let i=0;i<4;i++) {
+          const lx=15+i*16, ly=20+i*17;
           ctx.beginPath(); ctx.ellipse(lx,ly,7,15,.65,0,Math.PI*2); ctx.stroke();
           ctx.beginPath(); ctx.ellipse(lx+17,ly+8,7,15,-.65,0,Math.PI*2); ctx.stroke();
         }
+        ctx.textAlign="center"; ctx.textBaseline="middle";
+        ctx.font="30px Georgia"; ctx.globalAlpha=.85; ctx.fillText("❧",48,12);
+        ctx.font="24px Georgia"; ctx.fillText("✿",76,61);
+        ctx.font="20px Georgia"; ctx.fillText("❦",20,76);
         ctx.restore();
       }
+      ctx.globalAlpha=.55; ctx.textAlign="center";
+      ctx.font="28px Georgia"; ctx.fillText("❧   ❦   ❧",width/2,inset+31);
+      ctx.fillText("❧   ❦   ❧",width/2,height-inset-18);
+    } else if(design==="mystery") {
+      // Restrained clue-board geometry: double rules, bracketed corners, and diamond markers.
+      ctx.globalAlpha=.58; ctx.lineWidth=2;
+      ctx.strokeRect(inset,inset,width-inset*2,height-inset*2);
+      ctx.globalAlpha=.32; ctx.lineWidth=1;
+      ctx.strokeRect(inset+12,inset+12,width-(inset+12)*2,height-(inset+12)*2);
+      ctx.globalAlpha=.8; ctx.lineWidth=3;
+      const len=54;
+      for(const sx of [1,-1]) for(const sy of [1,-1]) {
+        const x=sx===1?inset+25:width-inset-25, y=sy===1?inset+25:height-inset-25;
+        ctx.beginPath(); ctx.moveTo(x+sx*len,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*len); ctx.stroke();
+        ctx.save(); ctx.translate(x-sx*8,y-sy*8); ctx.rotate(Math.PI/4); ctx.fillRect(-5,-5,10,10); ctx.restore();
+      }
+      ctx.globalAlpha=.7; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(width*.38,inset+28); ctx.lineTo(width*.62,inset+28); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(width*.38,height-inset-28); ctx.lineTo(width*.62,height-inset-28); ctx.stroke();
+      ctx.font="18px Georgia"; ctx.textAlign="center"; ctx.fillText("◆",width/2,inset+34);
+    } else if(design==="horror") {
+      // A shadowed, thorn-edged frame with a small crescent-moon crest.
+      ctx.globalAlpha=.72; ctx.lineWidth=3;
+      ctx.strokeRect(inset,inset,width-inset*2,height-inset*2);
+      ctx.globalAlpha=.35; ctx.lineWidth=1.5;
+      ctx.strokeRect(inset+17,inset+17,width-(inset+17)*2,height-(inset+17)*2);
+      ctx.globalAlpha=.7; ctx.lineWidth=2;
+      for(const sx of [1,-1]) for(const sy of [1,-1]) {
+        const x=sx===1?inset+18:width-inset-18, y=sy===1?inset+18:height-inset-18;
+        ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(42,26); ctx.lineTo(66,15);
+        ctx.moveTo(31,19); ctx.lineTo(25,2); ctx.moveTo(48,23); ctx.lineTo(57,42);
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(68,15,5,0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.globalAlpha=.9; ctx.beginPath();
+      ctx.arc(width/2,inset+30,15,.25,Math.PI*1.8); ctx.stroke();
+      ctx.globalAlpha=.5; ctx.font="18px Georgia"; ctx.textAlign="center";
+      ctx.fillText("✦",width/2-30,inset+36); ctx.fillText("✦",width/2+30,inset+36);
+    } else if(design==="sci-fi") {
+      // Clean orbital geometry and circuit-like corner traces.
+      ctx.globalAlpha=.48; ctx.lineWidth=2;
+      ctx.setLineDash([12,9]); ctx.strokeRect(inset,inset,width-inset*2,height-inset*2); ctx.setLineDash([]);
+      ctx.globalAlpha=.78; ctx.lineWidth=3;
+      for(const sx of [1,-1]) for(const sy of [1,-1]) {
+        const x=sx===1?inset+18:width-inset-18, y=sy===1?inset+18:height-inset-18;
+        ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,52); ctx.lineTo(42,52); ctx.lineTo(42,78);
+        ctx.moveTo(0,26); ctx.lineTo(20,26); ctx.stroke();
+        ctx.beginPath(); ctx.arc(42,82,5,0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.globalAlpha=.55; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(width/2,inset+28,22,0,Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(width/2,inset+28,10,0,Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(width/2-65,inset+28); ctx.lineTo(width/2-28,inset+28);
+      ctx.moveTo(width/2+28,inset+28); ctx.lineTo(width/2+65,inset+28); ctx.stroke();
     }
     ctx.restore();
   }
@@ -164,8 +227,23 @@
       ctx.globalAlpha=.85; ctx.font="30px Georgia"; ctx.textAlign="center";
       ctx.fillText("✧",center,y-8);
     } else if(design==="botanical") {
-      ctx.globalAlpha=.8; ctx.font="31px Georgia"; ctx.textAlign="center";
-      ctx.fillText("❦",center,y-7);
+      ctx.globalAlpha=.9; ctx.font="34px Georgia"; ctx.textAlign="center";
+      ctx.fillText("❧  ✿  ❦  ✿  ❧",center,y-7);
+    } else if(design==="mystery") {
+      ctx.globalAlpha=.78; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(center-74,y-8); ctx.lineTo(center-20,y-8);
+      ctx.moveTo(center+20,y-8); ctx.lineTo(center+74,y-8); ctx.stroke();
+      ctx.beginPath(); ctx.arc(center,y-8,11,0,Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(center+8,y); ctx.lineTo(center+19,y+11); ctx.stroke();
+    } else if(design==="horror") {
+      ctx.globalAlpha=.9; ctx.font="34px Georgia"; ctx.textAlign="center";
+      ctx.fillText("☾  ✦  ☽",center,y-7);
+    } else if(design==="sci-fi") {
+      ctx.globalAlpha=.8; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(center-82,y-8); ctx.lineTo(center-24,y-8);
+      ctx.moveTo(center+24,y-8); ctx.lineTo(center+82,y-8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(center,y-23); ctx.lineTo(center+15,y-8); ctx.lineTo(center,y+7); ctx.lineTo(center-15,y-8); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(center,y-8,4,0,Math.PI*2); ctx.fill();
     }
     ctx.restore();
   }
