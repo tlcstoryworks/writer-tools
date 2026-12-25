@@ -8,7 +8,7 @@
     design:"classic", style:"neutral", paper:"#f8f5ee", ink:"#292724",
     font:"Georgia", fontSize:27, lineHeight:1.55, align:"left", margin:11, topPadding:10.5, bottomPadding:8.5,
     paragraphSpace:1.0, pageNumber:"none", pageNumberText:"1",
-    divider:"none", creditDivider:"line"
+    divider:"none", creditDivider:"line", artwork:"none", artworkOpacity:30, artworkFit:"cover"
   };
   const controlIds = Object.keys(DEFAULTS);
   const styles = {
@@ -29,6 +29,23 @@
     sciFiNebula:{paper:"#17243a",ink:"#d8f4f2"},
     sciFiConsole:{paper:"#e3f2f0",ink:"#123c43"}
   };
+
+  const ARTWORKS = {
+    "moonlit-cemetery":"Hpn6oV28iHkOqqCIQ10F--0--3u79M.jpg",
+    "enchanted-city":"WAkZaYEmE4zHkMvjeCVJ--1--R1VGY.jpg",
+    "enchanted-forest":"WAkZaYEmE4zHkMvjeCVJ--2--QLJEU.jpg",
+    "rainy-city":"Zvn3ekgGQq5Y6qJ1Qs6E--0--ZhjCK.jpg",
+    "castle-sky":"bXinTqKEKKAyHxAwDcZw.jpg",
+    "castle-valley":"eM7H5fardtKOZ3MvaVy3--0--tzeSZ.jpg",
+    "autumn-woodland":"gpo34TQ8VlULPMS2SwLu--4--2F95Q.jpg",
+    "violet-valley":"lzUPksaxD9XjsNEgwAT0--0--ra6MR.jpg",
+    "ancient-temple":"qIjlqAOASoJxcNru7tWx--0--pVijO.jpg",
+    "fantasy-bakery":"qYitJP7iG5BWltkAYibE--2--qcqar.jpg",
+    "sailing-dawn":"zA3pTGtCgjFEPmf8wCXS--1--JBA2F.jpg",
+    "golden-harbor":"zA3pTGtCgjFEPmf8wCXS--2--MELLR.jpg",
+    "open-sea":"zA3pTGtCgjFEPmf8wCXS--4--UQ8TC.jpg"
+  };
+  const artworkCache = {};
   let settings = loadSettings();
   let lastLayout = null;
 
@@ -73,7 +90,8 @@
       topPadding:Number($("top-padding").value), bottomPadding:Number($("bottom-padding").value),
       paragraphSpace:Number($("paragraph-space").value),
       pageNumber:$("page-number").value, pageNumberText:$("page-number-text").value.trim(),
-      divider:$("divider").value, creditDivider:$("credit-divider").value
+      divider:$("divider").value, creditDivider:$("credit-divider").value,
+      artwork:$("artwork").value, artworkOpacity:Number($("artwork-opacity").value), artworkFit:$("artwork-fit").value
     };
     ensureReadableContrast();
     updateOutputs();
@@ -86,6 +104,7 @@
     $("line-height-value").value=settings.lineHeight.toFixed(2).replace(/0$/,"")+"×";
     $("margin-value").value=settings.margin+"%";
     $("paragraph-space-value").value=settings.paragraphSpace.toFixed(1)+"×";
+    $("artwork-opacity-value").value=settings.artworkOpacity+"%";
   }
   function applySettingsToControls() {
     for (const id of controlIds) {
@@ -106,6 +125,38 @@
   }
   function dimensions() {
     return {width:1800,height:1800};
+  }
+
+  function getArtwork(id) {
+    if (!ARTWORKS[id]) return null;
+    if (!artworkCache[id]) {
+      const img = new Image();
+      artworkCache[id] = { image:img, failed:false };
+      img.onload = () => renderPage();
+      img.onerror = () => { artworkCache[id].failed=true; renderPage(); };
+      img.src = "decorations/assets/general/" + ARTWORKS[id];
+    }
+    return artworkCache[id];
+  }
+  function drawArtworkBackground(width,height) {
+    ctx.fillStyle=settings.paper;
+    ctx.fillRect(0,0,width,height);
+    if (!settings.artwork || settings.artwork==="none") return;
+    const entry=getArtwork(settings.artwork);
+    if (!entry || entry.failed || !entry.image.complete || !entry.image.naturalWidth) return;
+    const img=entry.image;
+    const scale=settings.artworkFit==="contain"
+      ? Math.min(width/img.naturalWidth,height/img.naturalHeight)
+      : Math.max(width/img.naturalWidth,height/img.naturalHeight);
+    const drawWidth=img.naturalWidth*scale;
+    const drawHeight=img.naturalHeight*scale;
+    ctx.save();
+    ctx.drawImage(img,(width-drawWidth)/2,(height-drawHeight)/2,drawWidth,drawHeight);
+    // A page-color veil keeps the artwork atmospheric without sacrificing text contrast.
+    ctx.globalAlpha=1-(settings.artworkOpacity/100);
+    ctx.fillStyle=settings.paper;
+    ctx.fillRect(0,0,width,height);
+    ctx.restore();
   }
   function drawDesignFrame(width,height,margin) {
     const design=settings.design || "classic";
@@ -397,7 +448,7 @@
     const {width,height}=dimensions();
     canvas.width=width; canvas.height=height;
     ctx.clearRect(0,0,width,height);
-    ctx.fillStyle=settings.paper; ctx.fillRect(0,0,width,height);
+    drawArtworkBackground(width,height);
     ctx.fillStyle=settings.ink; ctx.strokeStyle=settings.ink;
     const layout=layoutPage();
     drawDesignFrame(width,height,layout.margin);
@@ -587,7 +638,7 @@
     renderPage();
   }
   function bindEvents() {
-    for(const id of ["design","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink"]) {
+    for(const id of ["design","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink","artwork","artwork-opacity","artwork-fit"]) {
       $(id).addEventListener("input",()=>{ readControls(id); renderPage(); });
       $(id).addEventListener("change",()=>{ readControls(id); renderPage(); });
     }
