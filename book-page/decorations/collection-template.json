@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Starter template for a Book Page Generator Decoration Library collection. Replace example values; keep IDs stable.",
+  "collection": {
+    "id": "example-collection",
+    "name": "Example Collection",
+    "family": "nature-beauty",
+    "status": "planned",
+    "description": "A short description of the visual subject and intended use.",
+    "tags": [
+      "example",
+      "ornament"
+    ],
+    "designRecommendations": [
+      "classic",
+      "modern",
+      "gothic",
+      "botanical"
+    ],
+    "compatibleDesigns": [
+      "classic",
+      "modern",
+      "gothic",
+      "botanical"
+    ],
+    "assets": []
+  },
+  "assetTemplate": {
+    "id": "example-asset",
+    "name": "Example Ornament",
+    "collectionId": "example-collection",
+    "assetPath": "assets/example-ornament.png",
+    "format": "png",
+    "alt": "Describe the visible artwork and its orientation.",
+    "tags": [
+      "corner",
+      "floral"
+    ],
+    "placement": {
+      "preset": "top-left",
+      "scale": 1,
+      "opacity": 1,
+      "rotation": 0,
+      "layer": "foreground"
+    },
+    "source": {
+      "creator": "Creator or institution",
+      "title": "Exact item title",
+      "sourceUrl": "https://example.org/item-page",
+      "rights": "Exact rights statement",
+      "rightsUrl": "https://example.org/rights",
+      "modification": "No changes"
+    },
+    "notes": "Optional internal curation note."
+  },
+  "allowedFamilies": [
+    "nature-beauty",
+    "classic-archival",
+    "dark-atmospheric",
+    "speculative"
+  ],
+  "placementPresets": [
+    "top-left",
+    "top-right",
+    "bottom-left",
+    "bottom-right",
+    "top",
+    "bottom",
+    "left",
+    "right",
+    "top-center",
+    "bottom-center",
+    "chapter-heading",
+    "page-background"
+  ],
+  "designIds": [
+    "classic",
+    "modern",
+    "gothic",
+    "botanical"
+  ]
+}
