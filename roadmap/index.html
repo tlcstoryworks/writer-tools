@@ -43,7 +43,8 @@
           <h3>Book Page Generator</h3>
           <p><strong>Status:</strong> Playtesting · Decoration Library in planning.</p>
           <p>The browser-based MVP includes four selectable visual designs: The Classic Novel, Modern Minimalist, Gothic Nocturne, and Botanical Romance. Each design adds its own page framing and chapter-heading treatment while keeping page colors and typography independently customizable. Current feedback areas include visual polish, layout, typography, and export behavior.</p>
-          <p>A new Decoration Library is being planned: reusable artwork collections for botanical, Gothic, celestial, ornamental, and vintage-print details; source and rights attribution for repository artwork; and optional custom image uploads that stay in the user's browser. The longer-term editor may add placement presets, manual positioning, resizing, rotation, opacity controls, and a locally saved personal library.</p>
+          <p>A Decoration Library system blueprint and reusable collection-data template are now in the repository. The initial planned set has nine collections across four browsing families: Botanical, Romance, Ornamental, Vintage Print, Mystery, Gothic, Horror, Celestial, and Sci-Fi. Collections are separate from page designs: recommendations may highlight a match, but every collection remains available with every design. Fantasy, Adventure, Historical Fiction, Western, and Cozy are recorded as future candidates rather than initial commitments.</p>
+          <p>The blueprint defines asset metadata and rights records, accessible descriptions, placement presets, temporary uploads by default, and an opt-in browser-local personal library. This is a specification and starter data template—not a working picker or renderer yet.</p>
         </div>
         <div class="idea-card">
           <h3>Writing-game crawls</h3>
@@ -140,10 +141,27 @@
 
         <div class="idea-card">
           <h3>Book Page Generator · Decoration Library</h3>
-          <p>A planned extension to the browser-based page generator: a shared, interchangeable library of decorative artwork, with Botanical, Gothic, Celestial, Ornamental, and Vintage Print collections. Built-in artwork will retain repository, creator, source, rights, and modification details for attribution.</p>
-          <p><strong>Agreed design:</strong> Temporary uploads by default, with an option to save artwork to a personal library stored locally in the browser. The library will recommend artwork for the selected page design while keeping every collection available across all designs. Initial placement will use presets rather than full freeform drag-and-drop.</p>
-          <p><strong>Planned implementation:</strong> (1) decoration engine for loading, positioning, layering, and canvas/export rendering; (2) built-in library with categories, recommendations, and source details; (3) temporary local image uploads; (4) placement controls for presets, scale, opacity, rotation, duplication, and removal; (5) optional persistent personal library using IndexedDB; and (6) credits, accessibility, responsive, export, and documentation review. Free positioning and downloadable/importable decoration packs remain possible later extensions.</p>
-          <p><strong>Status:</strong> Planning and asset collection. These capabilities are not implemented yet; the existing four visual page designs remain available for playtesting.</p>
+          <p>A planned extension to the browser-based page generator: a shared, interchangeable library of artwork collections. The initial collection set is grouped into four browsing families:</p>
+          <ul>
+            <li><strong>Nature &amp; beauty:</strong> Botanical, Romance.</li>
+            <li><strong>Classic &amp; archival:</strong> Ornamental, Vintage Print, Mystery.</li>
+            <li><strong>Dark &amp; atmospheric:</strong> Gothic, Horror.</li>
+            <li><strong>Speculative:</strong> Celestial, Sci-Fi.</li>
+          </ul>
+          <p>Fantasy, Adventure, Historical Fiction, Western, and Cozy are recorded as possible future collections, not part of the initial set. Collections are independent of page designs: design-aware recommendations may highlight useful artwork, but all collections remain selectable with every design.</p>
+          <p><strong>Agreed design:</strong> Temporary uploads by default, with an option to save artwork to a personal library stored locally in the browser using IndexedDB. Initial placement uses presets rather than full freeform drag-and-drop. Built-in artwork records include creator, source/item URL, rights/license, modification notes, tags, and accessible descriptions.</p>
+          <p><strong>Foundation now added:</strong> A system blueprint and reusable JSON collection/asset template are in <code>book-page/decorations/</code>. These define collection families, asset metadata, compatibility, placement vocabulary, storage behavior, and sourcing checks. They are planning assets only; no decoration picker or rendering code has been added yet.</p>
+          <p><strong>Implementation roadmap:</strong></p>
+          <ol>
+            <li>Finalize taxonomy, metadata, placement vocabulary, and rights checklist. <strong>Blueprint drafted.</strong></li>
+            <li>Implement the decoration data model and shared canvas/export renderer.</li>
+            <li>Build the collection browser, design recommendations, and attribution display.</li>
+            <li>Add temporary uploads and image validation.</li>
+            <li>Add placement presets and controls for scale, opacity, rotation, duplication, removal, and layer order.</li>
+            <li>Add opt-in IndexedDB personal-library storage and management.</li>
+            <li>Complete accessibility, responsive behavior, export fidelity, storage-failure handling, and documentation QA.</li>
+          </ol>
+          <p><strong>Status:</strong> System blueprint and data template drafted; collection asset research and rights verification are next. The functional library remains unimplemented. The existing four visual page designs remain available for playtesting. Free positioning and downloadable/importable decoration packs remain later extensions.</p>
           <a class="tool-link" href="../book-page/">Try the current Book Page Generator →</a>
         </div>
 
