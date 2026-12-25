@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "collections": [
+    {
+      "id": "botanical",
+      "name": "Botanical",
+      "family": "Nature & beauty"
+    },
+    {
+      "id": "christmas",
+      "name": "Christmas",
+      "family": "Seasonal & holiday"
+    },
+    {
+      "id": "horror",
+      "name": "Horror",
+      "family": "Dark & atmospheric"
+    },
+    {
+      "id": "romance",
+      "name": "Romance",
+      "family": "Nature & beauty"
+    }
+  ],
+  "assets": [
+    {
+      "id": "rawpixel-2774225",
+      "name": "Rose & foliage ornament",
+      "collection": "botanical",
+      "file": "assets/botanical/image-from-rawpixel-id-2774225-png.png",
+      "alt": "Decorative rose and foliage artwork with ribbon-like flourishes.",
+      "suggestedPlacement": "page-frame",
+      "source": "Rawpixel",
+      "sourceUrl": "https://www.rawpixel.com/",
+      "itemUrl": null,
+      "rightsStatus": "Verify individual Rawpixel item page and license before public release.",
+      "modification": "No changes recorded."
+    },
+    {
+      "id": "rawpixel-29077639",
+      "name": "Christmas seasonal background",
+      "collection": "christmas",
+      "file": "assets/christmas/image-from-rawpixel-id-29077639-jpeg.jpg",
+      "alt": "Seasonal Christmas artwork used as a full-page background.",
+      "suggestedPlacement": "page-background",
+      "source": "Rawpixel",
+      "sourceUrl": "https://www.rawpixel.com/",
+      "itemUrl": null,
+      "rightsStatus": "Verify individual Rawpixel item page and license before public release.",
+      "modification": "No changes recorded."
+    },
+    {
+      "id": "rawpixel-28976868",
+      "name": "Moonlit cemetery frame",
+      "collection": "horror",
+      "file": "assets/horror/image-from-rawpixel-id-28976868-jpeg.jpg",
+      "alt": "Dark moonlit cemetery-themed decorative page artwork.",
+      "suggestedPlacement": "page-background",
+      "source": "Rawpixel",
+      "sourceUrl": "https://www.rawpixel.com/",
+      "itemUrl": null,
+      "rightsStatus": "Verify individual Rawpixel item page and license before public release.",
+      "modification": "No changes recorded."
+    },
+    {
+      "id": "rawpixel-28271262",
+      "name": "Art Nouveau romance frame",
+      "collection": "romance",
+      "file": "assets/romance/image-from-rawpixel-id-28271262-original.jpeg",
+      "alt": "Vintage Art Nouveau-style illustrated page frame.",
+      "suggestedPlacement": "page-frame",
+      "source": "Rawpixel",
+      "sourceUrl": "https://www.rawpixel.com/",
+      "itemUrl": null,
+      "rightsStatus": "Verify individual Rawpixel item page and license before public release.",
+      "modification": "No changes recorded."
+    },
+    {
+      "id": "rawpixel-5916420",
+      "name": "Romance illustration",
+      "collection": "romance",
+      "file": "assets/romance/image-from-rawpixel-id-5916420-original.jpg",
+      "alt": "Romance-themed decorative illustration; placement to be reviewed.",
+      "suggestedPlacement": "chapter-heading",
+      "source": "Rawpixel",
+      "sourceUrl": "https://www.rawpixel.com/",
+      "itemUrl": null,
+      "rightsStatus": "Verify individual Rawpixel item page and license before public release.",
+      "modification": "No changes recorded."
+    }
+  ]
+}
