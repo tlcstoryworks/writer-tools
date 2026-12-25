@@ -47,29 +47,6 @@ Open it at:
 - `/countdown/?viewer` — transparent viewer/stream display
 - `/countdown/?embed` — interactive transparent embed
 
-### Word Tracker
-
-A manual word-count tracker for writers who want to log the words they add without giving the tool access to their manuscript.
-
-- Project name and optional word-count goal
-- Starting count for existing projects
-- Primary “Add words” workflow
-- Optional notes and dates for individual entries
-- Current count, today's words, active-day average, and required pace
-- Optional start and end dates
-- Browser-local history
-- Viewer mode for OBS/Streamlabs
-- Embed mode for websites and other workspaces
-- No manuscript integration or writing-content tracking
-
-Open it at:
-
-- `/word-tracker/` — full tracker and controls
-- `/word-tracker/?viewer` — progress display for streams
-- `/word-tracker/?embed` — interactive transparent embed
-
-The tracker stores its project data locally in the browser. Appearance settings are shared across TLC Storyworks tools in the same browser, including theme colors, fonts, text size, and line spacing.
-
 ### Master Prompt Generator (expanded test preview)
 
 A six-category writing prompt system with 600 core ingredients.
@@ -110,10 +87,7 @@ Open it at:
 │   ├── app.js              # private configurable timer app
 │   ├── config.js
 │   └── ceri/               # unlinked personal timer page
-├── word-tracker/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
+├── word-tracker/          # parked prototype; reserved for possible Storykōbō integration
 ├── countdown/
 │   ├── index.html
 │   ├── style.css
@@ -196,7 +170,6 @@ Status key:
 
 ### Writing & Progress
 
-- [x] Word tracker
 - [x] Writing session / sprint tools
 - [ ] Optional gentle streak tracking
 - [ ] Book / series tracker
@@ -235,8 +208,8 @@ The expanded Prompt Generator is available separately for testing at [the Prompt
 
 ### Stream & Embed Widgets
 
-- [x] Embed modes and URL helpers for timer, countdown, and word tracker
-- [x] OBS / Streamlabs viewer modes for timer, countdown, word tracker, and Prompt Stream Studio
+- [x] Embed modes and URL helpers for timer and countdown
+- [x] OBS / Streamlabs viewer modes for timer, countdown, and Prompt Stream Studio
 - [x] Prompt Stream Studio host controls, event rounds, and writing sprint timer in the test preview
 - [ ] Current activity widget
 - [ ] Writing goal widget
@@ -258,7 +231,7 @@ The expanded Prompt Generator is available separately for testing at [the Prompt
 
 ### Future / Physical Extensions
 
-- [ ] Fold project organization, milestones, and writing-session tracking concepts into the future Storykōbō project rather than maintaining a standalone Writer Tools tracker
+- [ ] Fold project organization, word-count tracking, milestones, and writing-session progress concepts into the future Storykōbō project rather than maintaining standalone Writer Tools trackers
 - [ ] Design Prompt Deck data so digital cards can also support future printable/physical decks
 - [ ] Explore printable Prompt Deck exports once the digital system is established
 - [ ] Story utilities and additional creative-workflow tools
