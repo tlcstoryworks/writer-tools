@@ -1,0 +1,1 @@
+Files in this folder were generated on NightCafe to use for basic boring designs. All share similiar nature and as they cannot be copyrighted are free to use. Generated under username "iamtequila" specifically for this project.
