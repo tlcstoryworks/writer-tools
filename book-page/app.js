@@ -5,7 +5,7 @@
   const ctx = canvas.getContext("2d");
   const STORAGE_KEY = "tlc-storyworks-book-page-settings-v2";
   const DEFAULTS = {
-    format:"portrait", style:"neutral", paper:"#f8f5ee", ink:"#292724",
+    format:"portrait", design:"classic", style:"neutral", paper:"#f8f5ee", ink:"#292724",
     font:"Georgia", fontSize:27, lineHeight:1.55, align:"left", margin:11, topPadding:10.5, bottomPadding:8.5,
     paragraphSpace:1.0, pageNumber:"none", pageNumberText:"1",
     divider:"none", creditDivider:"line"
@@ -54,7 +54,7 @@
   }
   function readControls(changedId) {
     settings = {
-      format:$("format").value, style:$("style").value,
+      format:$("format").value, design:$("design").value, style:$("style").value,
       paper:$("paper").value, ink:$("ink").value, font:$("font").value,
       fontSize:Number($("font-size").value), lineHeight:Number($("line-height").value),
       align:$("align").value, margin:Number($("margin").value),
@@ -94,6 +94,80 @@
   }
   function dimensions() {
     return settings.format==="square" ? {width:1800,height:1800} : {width:1600,height:2200};
+  }
+  function drawDesignFrame(width,height,margin) {
+    const design=settings.design || "classic";
+    const inset=Math.max(34,Math.min(width,height)*.035);
+    ctx.save();
+    ctx.strokeStyle=settings.ink;
+    ctx.fillStyle=settings.ink;
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    if(design==="classic") {
+      ctx.globalAlpha=.38; ctx.lineWidth=2;
+      ctx.strokeRect(inset,inset,width-inset*2,height-inset*2);
+      ctx.globalAlpha=.7; ctx.lineWidth=3;
+      const corner=38;
+      for(const sx of [1,-1]) for(const sy of [1,-1]) {
+        const x=sx===1?inset:width-inset, y=sy===1?inset:height-inset;
+        ctx.beginPath(); ctx.moveTo(x+sx*corner,y); ctx.lineTo(x,y); ctx.lineTo(x,y+sy*corner); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x+sx*12,y+sy*12,3,0,Math.PI*2); ctx.fill();
+      }
+    } else if(design==="modern") {
+      ctx.globalAlpha=.5; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(margin,height*.075); ctx.lineTo(width-margin,height*.075); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(margin,height*.925); ctx.lineTo(width-margin,height*.925); ctx.stroke();
+      ctx.globalAlpha=.22; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(margin+28,height*.075+12); ctx.lineTo(width-margin-28,height*.075+12); ctx.stroke();
+    } else if(design==="gothic") {
+      ctx.globalAlpha=.65; ctx.lineWidth=3;
+      ctx.strokeRect(inset,inset,width-inset*2,height-inset*2);
+      ctx.globalAlpha=.35; ctx.lineWidth=1.5;
+      ctx.strokeRect(inset+13,inset+13,width-(inset+13)*2,height-(inset+13)*2);
+      ctx.globalAlpha=.85;
+      const size=17;
+      for(const x of [inset+13,width-inset-13]) for(const y of [inset+13,height-inset-13]) {
+        ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/4);
+        ctx.fillRect(-size/2,-size/2,size,size); ctx.restore();
+      }
+      ctx.globalAlpha=.55; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(width/2-75,inset+27); ctx.lineTo(width/2+75,inset+27); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(width/2-75,height-inset-27); ctx.lineTo(width/2+75,height-inset-27); ctx.stroke();
+    } else if(design==="botanical") {
+      ctx.globalAlpha=.55; ctx.lineWidth=2;
+      ctx.strokeRect(inset,inset,width-inset*2,height-inset*2);
+      for(const sx of [1,-1]) for(const sy of [1,-1]) {
+        const x=sx===1?inset:width-inset, y=sy===1?inset:height-inset;
+        ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(10,42,45,48,64,76); ctx.stroke();
+        for(let i=0;i<3;i++) {
+          const lx=13+i*16, ly=19+i*17;
+          ctx.beginPath(); ctx.ellipse(lx,ly,7,15,.65,0,Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(lx+17,ly+8,7,15,-.65,0,Math.PI*2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  function drawChapterTreatment(firstBaseline,center,contentWidth) {
+    const design=settings.design || "classic";
+    const y=firstBaseline-settings.fontSize*.9;
+    ctx.save(); ctx.strokeStyle=settings.ink; ctx.fillStyle=settings.ink;
+    if(design==="classic") {
+      ctx.globalAlpha=.7; ctx.font="22px Georgia"; ctx.textAlign="center";
+      ctx.fillText("✦",center,y-8);
+    } else if(design==="modern") {
+      ctx.globalAlpha=.42; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(center-48,y-5); ctx.lineTo(center+48,y-5); ctx.stroke();
+    } else if(design==="gothic") {
+      ctx.globalAlpha=.85; ctx.font="30px Georgia"; ctx.textAlign="center";
+      ctx.fillText("✧",center,y-8);
+    } else if(design==="botanical") {
+      ctx.globalAlpha=.8; ctx.font="31px Georgia"; ctx.textAlign="center";
+      ctx.fillText("❦",center,y-7);
+    }
+    ctx.restore();
   }
   function splitWords(text) { return text.trim() ? text.trim().split(/\s+/) : []; }
   function wrapParagraph(text,maxWidth) {
@@ -236,6 +310,7 @@
     ctx.fillStyle=settings.paper; ctx.fillRect(0,0,width,height);
     ctx.fillStyle=settings.ink; ctx.strokeStyle=settings.ink;
     const layout=layoutPage();
+    drawDesignFrame(width,height,layout.margin);
     const {margin,top,contentWidth,bookTitle,author,socialPlatforms,chapter,subtitle,excerptFontSize}=layout;
     const center=width/2;
     let y=top;
@@ -254,6 +329,7 @@
     if(chapter) {
       ctx.textAlign="center"; ctx.font="bold "+Math.round(settings.fontSize*1.2)+"px "+JSON.stringify(settings.font)+", Georgia, serif";
       const titleLines=wrapParagraph(chapter,contentWidth);
+      drawChapterTreatment(y+Math.round(settings.fontSize*1.65),center,contentWidth);
       for(const line of titleLines) { y+=Math.round(settings.fontSize*1.65); ctx.fillText(line,center,y,contentWidth); }
       if(subtitle) { ctx.font="italic "+Math.round(settings.fontSize*.85)+"px "+JSON.stringify(settings.font)+", Georgia, serif"; y+=Math.round(settings.fontSize*1.3); ctx.fillText(subtitle,center,y,contentWidth); }
       if(settings.divider!=="none") { y+=settings.fontSize*1.1; drawDivider(settings.divider,center,y); }
@@ -421,7 +497,7 @@
     renderPage();
   }
   function bindEvents() {
-    for(const id of ["format","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink"]) {
+    for(const id of ["format","design","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink"]) {
       $(id).addEventListener("input",()=>{ readControls(id); renderPage(); });
       $(id).addEventListener("change",()=>{ readControls(id); renderPage(); });
     }
