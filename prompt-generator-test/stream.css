@@ -155,3 +155,24 @@ body[data-theme="graphite"].stream-viewer-mode .viewer-card .viewer-prompt {
 body[data-theme="graphite"].stream-viewer-mode .viewer-card .viewer-meta {
   color: var(--theme-muted);
 }
+
+
+/* Integrated Stream Studio disclosure inside the generator workspace */
+.studio-disclosure{margin-top:1.25rem;border:1px solid var(--theme-border);border-radius:18px;background:var(--theme-panel);overflow:hidden}
+.studio-disclosure>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;cursor:pointer;list-style:none;color:var(--theme-text)}
+.studio-disclosure>summary::-webkit-details-marker{display:none}
+.studio-disclosure>summary::before{content:"＋";display:grid;place-items:center;flex:0 0 1.8rem;width:1.8rem;height:1.8rem;border:1px solid var(--theme-border);border-radius:50%;color:var(--theme-accent-strong);font-weight:800}
+.studio-disclosure[open]>summary::before{content:"−"}
+.studio-disclosure>summary span:first-of-type{display:grid;gap:.2rem;flex:1}
+.studio-disclosure>summary strong{font-size:1rem}
+.studio-disclosure>summary small{color:var(--theme-muted);font-size:.82rem}
+.studio-summary-action{padding:.45rem .75rem;border:1px solid var(--theme-border);border-radius:999px;color:var(--theme-accent-strong);font-size:.78rem;font-weight:750}
+.studio-disclosure[open] .studio-summary-action{display:none}
+.studio-disclosure .stream-host{padding:clamp(1rem,2.5vw,1.5rem);border:0;border-top:1px solid var(--theme-border);border-radius:0;background:transparent;box-shadow:none}
+.stream-toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.stream-toolbar label{display:grid;gap:.35rem;color:var(--theme-muted);font-size:.84rem;font-weight:650}
+.stream-toolbar select{min-height:44px;padding:.6rem .8rem;border:1px solid var(--theme-border);border-radius:10px;background:var(--theme-panel);color:var(--theme-text);font:inherit}
+.stream-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.stream-actions .primary-button{margin:0}
+.stream-links{overflow:hidden}
+@media(max-width:560px){.studio-disclosure>summary{align-items:flex-start}.studio-summary-action{display:none}.stream-toolbar,.stream-toolbar label{width:100%}.stream-toolbar button{width:100%}}
