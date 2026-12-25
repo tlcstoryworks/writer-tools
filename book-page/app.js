@@ -5,7 +5,7 @@
   const ctx = canvas.getContext("2d");
   const STORAGE_KEY = "tlc-storyworks-book-page-settings-v2";
   const DEFAULTS = {
-    format:"portrait", design:"classic", style:"neutral", paper:"#f8f5ee", ink:"#292724",
+    design:"classic", style:"neutral", paper:"#f8f5ee", ink:"#292724",
     font:"Georgia", fontSize:27, lineHeight:1.55, align:"left", margin:11, topPadding:10.5, bottomPadding:8.5,
     paragraphSpace:1.0, pageNumber:"none", pageNumberText:"1",
     divider:"none", creditDivider:"line"
@@ -66,7 +66,7 @@
   }
   function readControls(changedId) {
     settings = {
-      format:$("format").value, design:$("design").value, style:$("style").value,
+      design:$("design").value, style:$("style").value,
       paper:$("paper").value, ink:$("ink").value, font:$("font").value,
       fontSize:Number($("font-size").value), lineHeight:Number($("line-height").value),
       align:$("align").value, margin:Number($("margin").value),
@@ -105,7 +105,7 @@
     updateOutputs();
   }
   function dimensions() {
-    return settings.format==="square" ? {width:1800,height:1800} : {width:1600,height:2200};
+    return {width:1800,height:1800};
   }
   function drawDesignFrame(width,height,margin) {
     const design=settings.design || "classic";
@@ -516,7 +516,7 @@
     } else if(layout.overflow) {
       status.textContent="Text exceeds page"; status.className="fit-status warning";
       message.hidden=false;
-      message.textContent="This excerpt doesn't fit in the current page area. Your typography and layout settings have been preserved. Shorten the excerpt, choose a different format, reduce margins, or adjust the type size/spacing before exporting.";
+      message.textContent="This excerpt doesn't fit in the current page area. Your typography and layout settings have been preserved. Shorten the excerpt, reduce margins, or adjust the type size/spacing before exporting.";
       $("download").disabled=true;
     } else {
       status.textContent="Fits on the page"; status.className="fit-status good";
@@ -544,7 +544,7 @@
   function download() {
     if(!lastLayout || lastLayout.overflow || !$("excerpt").value.trim()) return;
     const title=($("book-title").value.trim()||"book-page").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"book-page";
-    const filename=title+"-"+settings.format+".png";
+    const filename=title+"-square.png";
     const dataUrl=canvas.toDataURL("image/png");
     const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
@@ -588,7 +588,7 @@
     renderPage();
   }
   function bindEvents() {
-    for(const id of ["format","design","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink"]) {
+    for(const id of ["design","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink"]) {
       $(id).addEventListener("input",()=>{ readControls(id); renderPage(); });
       $(id).addEventListener("change",()=>{ readControls(id); renderPage(); });
     }
