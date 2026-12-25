@@ -1,6 +1,6 @@
-# Project Tracker
+# Parked Project Tracker Prototype
 
-A public, local-first project workspace for writers and storytellers.
+**Status: Parked and no longer part of the active Writer Tools offering.** Project organization, milestones, and writing-session tracking concepts are being reserved for possible integration into the future Storykōbō project. This prototype remains in the repository for reference, but is not on the current Writer Tools roadmap.
 
 ## What it tracks
 
