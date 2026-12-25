@@ -1,0 +1,578 @@
+{
+  "version": 1,
+  "assetCount": 26,
+  "notes": "Source dimensions are recorded exactly. Tags are suggestions for discovery, not restrictions on writer choice. All current assets are scene artwork, not transparent ornamental overlays.",
+  "assets": [
+    {
+      "filename": "Hpn6oV28iHkOqqCIQ10F--0--3u79M.jpg",
+      "title": "Moonlit cemetery",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "aspectRatio": "1024:1024",
+      "ratio": "1.000",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "gothic",
+        "horror",
+        "mystery",
+        "celestial"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "WAkZaYEmE4zHkMvjeCVJ--1--R1VGY.jpg",
+      "title": "Enchanted forest city",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "botanical",
+        "celestial"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "WAkZaYEmE4zHkMvjeCVJ--2--QLJEU.jpg",
+      "title": "Glowing woodland lake",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "botanical",
+        "celestial"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "Zvn3ekgGQq5Y6qJ1Qs6E--0--ZhjCK.jpg",
+      "title": "Rainy midnight city",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "aspectRatio": "1024:1024",
+      "ratio": "1.000",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "mystery",
+        "noir",
+        "modern"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "bXinTqKEKKAyHxAwDcZw.jpg",
+      "title": "Castle above the clouds",
+      "dimensions": {
+        "width": 448,
+        "height": 832
+      },
+      "aspectRatio": "448:832",
+      "ratio": "0.538",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "romance",
+        "celestial"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "eM7H5fardtKOZ3MvaVy3--0--tzeSZ.jpg",
+      "title": "Castle in a mountain valley",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "aspectRatio": "1024:1024",
+      "ratio": "1.000",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "romance",
+        "gothic"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "gpo34TQ8VlULPMS2SwLu--4--2F95Q.jpg",
+      "title": "Golden autumn woodland",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "botanical",
+        "romance",
+        "fantasy"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "lzUPksaxD9XjsNEgwAT0--0--ra6MR.jpg",
+      "title": "Violet fantasy valley",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "aspectRatio": "1024:1024",
+      "ratio": "1.000",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "celestial",
+        "romance"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "qIjlqAOASoJxcNru7tWx--0--pVijO.jpg",
+      "title": "Overgrown ancient temple",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "aspectRatio": "1024:1024",
+      "ratio": "1.000",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "mystery",
+        "gothic"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "qYitJP7iG5BWltkAYibE--2--qcqar.jpg",
+      "title": "Cozy fantasy bakery",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
+      "aspectRatio": "1024:1024",
+      "ratio": "1.000",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "romance",
+        "cozy"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "zA3pTGtCgjFEPmf8wCXS--1--JBA2F.jpg",
+      "title": "Sailing ships at dawn",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "romance",
+        "adventure"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "zA3pTGtCgjFEPmf8wCXS--2--MELLR.jpg",
+      "title": "Golden mountain harbor",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "adventure",
+        "romance"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "zA3pTGtCgjFEPmf8wCXS--4--UQ8TC.jpg",
+      "title": "Misty open sea",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "mystery",
+        "romance"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "218Zm7K0JmjvQdIjDUSp--1--KXDZH.jpg",
+      "title": "Overgrown hall with glowing window",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "gothic",
+        "mystery"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "218Zm7K0JmjvQdIjDUSp--9--XAF86.jpg",
+      "title": "Gothic castle at dusk",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "gothic",
+        "horror",
+        "fantasy"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "HAxGIh11aRm6ObJcIt7A--2--z5ql2.jpg",
+      "title": "Autumn river beneath red trees",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "botanical",
+        "romance",
+        "fantasy"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "HAxGIh11aRm6ObJcIt7A--9--bngbd.jpg",
+      "title": "Red autumn bridge",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "botanical",
+        "romance",
+        "fantasy"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "kaJ4jPkVS9Y20H1baALJ--1--C9K9H.jpg",
+      "title": "Misty mountain waterfall",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "celestial",
+        "romance"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "kaJ4jPkVS9Y20H1baALJ--8--7QCZU.jpg",
+      "title": "Cascading mountain waterfalls",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "celestial"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "kaJ4jPkVS9Y20H1baALJ--9--ND60Y.jpg",
+      "title": "Highland waterfall valley",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "celestial",
+        "botanical"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "lr1Okk41XlFFudobqoda--1--Z9K0C.jpg",
+      "title": "Misty woodland stream",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "botanical",
+        "fantasy",
+        "mystery"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "lr1Okk41XlFFudobqoda--4--QLDXM.jpg",
+      "title": "Foggy forest pond",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "botanical",
+        "mystery",
+        "horror"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "lr1Okk41XlFFudobqoda--5--KIOGN.jpg",
+      "title": "Castle lake at sunset",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "romance",
+        "gothic"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "lr1Okk41XlFFudobqoda--6--2VT01.jpg",
+      "title": "Autumn lily pond garden",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "botanical",
+        "romance"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "lr1Okk41XlFFudobqoda--7--HAPPM.jpg",
+      "title": "Glowing woodland archway",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "fantasy",
+        "celestial",
+        "mystery"
+      ],
+      "integrated": true
+    },
+    {
+      "filename": "lr1Okk41XlFFudobqoda--8--XSQ7B.jpg",
+      "title": "Pastel misty lake",
+      "dimensions": {
+        "width": 640,
+        "height": 384
+      },
+      "aspectRatio": "640:384",
+      "ratio": "1.667",
+      "kind": "scene",
+      "placements": [
+        "background",
+        "top",
+        "bottom"
+      ],
+      "tags": [
+        "romance",
+        "botanical",
+        "celestial"
+      ],
+      "integrated": true
+    }
+  ]
+}
