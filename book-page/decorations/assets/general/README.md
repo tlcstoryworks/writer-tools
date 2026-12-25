@@ -5,8 +5,8 @@ This is the shared, curated asset collection used by the Book Page Generator. Ne
 ## Current inventory
 
 - **26 scene images**
-- **4 square images** (1:1)
-- **21 landscape images** (5:3, approximately 1.67:1)
+- **6 square images** (1:1)
+- **19 landscape images** (5:3, approximately 1.67:1)
 - **1 portrait image** (7:13, approximately 0.54:1)
 - Every image is catalogued in [catalog.json](./catalog.json).
 
