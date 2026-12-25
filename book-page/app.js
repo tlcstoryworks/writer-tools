@@ -401,7 +401,6 @@
     ctx.fillStyle=settings.ink; ctx.strokeStyle=settings.ink;
     const layout=layoutPage();
     drawDesignFrame(width,height,layout.margin);
-    if (window.DecorationLibrary) window.DecorationLibrary.draw(ctx,width,height);
     const {margin,top,contentWidth,bookTitle,author,socialPlatforms,chapter,subtitle,excerptFontSize}=layout;
     const center=width/2;
     let y=top;
@@ -603,7 +602,6 @@
     $("download").addEventListener("click",download);
     $("reset-settings").addEventListener("click",resetSettings);
   }
-  document.addEventListener("decoration-change",renderPage);
   applySettingsToControls();
   bindEvents();
   renderPage();
