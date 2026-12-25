@@ -15,7 +15,13 @@
     neutral:{paper:"#f8f5ee",ink:"#292724"},
     classic:{paper:"#f4ecd9",ink:"#30291f"},
     modern:{paper:"#ffffff",ink:"#202020"},
-    dark:{paper:"#211f25",ink:"#f1e9df"}
+    dark:{paper:"#211f25",ink:"#f1e9df"},
+    mysteryParchment:{paper:"#eee4cf",ink:"#26364a"},
+    mysteryNoir:{paper:"#202a35",ink:"#f2eadb"},
+    horrorCrimson:{paper:"#281d22",ink:"#f0d9d4"},
+    horrorSepia:{paper:"#e8d8c3",ink:"#4a2028"},
+    sciFiNebula:{paper:"#17243a",ink:"#d8f4f2"},
+    sciFiConsole:{paper:"#e3f2f0",ink:"#123c43"}
   };
   let settings = loadSettings();
   let lastLayout = null;
