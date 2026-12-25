@@ -47,20 +47,6 @@ Open it at:
 - `/countdown/?viewer` — transparent viewer/stream display
 - `/countdown/?embed` — interactive transparent embed
 
-### Project Tracker
-
-A local-first workspace for organizing writing projects without reading manuscript files.
-
-- Project details, goals, deadlines, and current tasks
-- Milestones, chapters, scenes, notes, and session history
-- Optional word and minute totals for logged sessions
-- JSON backup and import
-- Interactive embed and display-only viewer modes
-
-Open it at:
-
-- `/project-management/` — project workspace
-
 ### Word Tracker
 
 A manual word-count tracker for writers who want to log the words they add without giving the tool access to their manuscript.
@@ -136,12 +122,7 @@ Open it at:
 │   ├── index.html          # Book Page Generator interface
 │   ├── style.css
 │   └── app.js              # local canvas preview and PNG export
-├── project-management/
-│   ├── index.html          # scaffolding / future project-management tools
-│   ├── style.css
-│   ├── app.js
-│   ├── config.js
-│   └── README.md
+├── project-management/     # parked prototype; not part of the active toolbox
 ├── theme.css         # Shared appearance/theme styles
 ├── theme.js          # Shared appearance/theme controls
 ├── links.css         # Shared link and navigation styles
@@ -197,7 +178,6 @@ Status key:
 |---|---|---|
 | Master Prompt Generator | **In progress** | Phases 1–5 are complete. Phase 6 Stream Studio upgrades are implemented in the test preview and are being refined; Phase 7 monochrome styling is rolled out across the site, with visual and OBS review still to do. |
 | Shared design system | **In progress** | Silver is the default, with Graphite and High Contrast presets. Site-wide styling and link-readability fixes are in place; remaining work is visual, responsive, keyboard, and assistive-technology review. |
-| Project Tracker | **Complete · ongoing refinement** | Local-first project workspace with goals, deadlines, milestones, chapters, scenes, notes, session history, backup/import, and viewer/embed modes. |
 | Book Page Generator | **Playtesting** | Early browser-based MVP is available; continue layout, typography, overflow, and export review. |
 | Writing-game crawls | **Playtesting** | Early prototypes are available for The Midnight Train and The Lost Woods. |
 | Documentation | **Next** | Expand practical setup guidance for OBS/Streamlabs, embeds, and customization. |
@@ -218,11 +198,6 @@ Status key:
 
 - [x] Word tracker
 - [x] Writing session / sprint tools
-- [x] Project and progress tracker — local-first Project Tracker
-- [x] Project goals and deadlines in Project Tracker
-- [x] Writing log / session history in Project Tracker
-- [x] Chapter tracker
-- [x] Scene tracker
 - [ ] Optional gentle streak tracking
 - [ ] Book / series tracker
 
@@ -283,6 +258,7 @@ The expanded Prompt Generator is available separately for testing at [the Prompt
 
 ### Future / Physical Extensions
 
+- [ ] Fold project organization, milestones, and writing-session tracking concepts into the future Storykōbō project rather than maintaining a standalone Writer Tools tracker
 - [ ] Design Prompt Deck data so digital cards can also support future printable/physical decks
 - [ ] Explore printable Prompt Deck exports once the digital system is established
 - [ ] Story utilities and additional creative-workflow tools
