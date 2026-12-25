@@ -142,6 +142,51 @@
     return {width:1800,height:1800};
   }
 
+
+  function renderArtworkGallery() {
+    const gallery=$("artwork-gallery");
+    const select=$("artwork");
+    if(!gallery || !select) return;
+    gallery.replaceChildren();
+    for(const group of select.querySelectorAll("optgroup")) {
+      const section=document.createElement("section");
+      section.className="artwork-gallery-group";
+      const heading=document.createElement("h4");
+      heading.textContent=group.label;
+      section.appendChild(heading);
+      const grid=document.createElement("div");
+      grid.className="artwork-thumb-grid";
+      for(const option of group.querySelectorAll("option")) {
+        const id=option.value;
+        if(!ARTWORKS[id]) continue;
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="artwork-thumb";
+        button.dataset.artwork=id;
+        button.setAttribute("aria-pressed",String(select.value===id));
+        button.setAttribute("aria-label","Choose "+option.textContent);
+        const img=document.createElement("img");
+        img.src="decorations/assets/general/"+ARTWORKS[id];
+        img.alt="";
+        img.loading="lazy";
+        img.decoding="async";
+        const name=document.createElement("span");
+        name.textContent=option.textContent;
+        button.append(img,name);
+        grid.appendChild(button);
+      }
+      section.appendChild(grid);
+      gallery.appendChild(section);
+    }
+  }
+  function updateArtworkGallerySelection() {
+    const selected=$("artwork").value;
+    document.querySelectorAll(".artwork-thumb").forEach(button=>{
+      const active=button.dataset.artwork===selected;
+      button.classList.toggle("selected",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
+  }
   function getArtwork(id) {
     if (!ARTWORKS[id]) return null;
     if (!artworkCache[id]) {
@@ -660,6 +705,15 @@
       $(id).addEventListener("input",()=>{ readControls(id); renderPage(); });
       $(id).addEventListener("change",()=>{ readControls(id); renderPage(); });
     }
+    $("artwork-gallery").addEventListener("click",event=>{
+      const button=event.target.closest("[data-artwork]");
+      if(!button) return;
+      $("artwork").value=button.dataset.artwork;
+      readControls("artwork");
+      updateArtworkGallerySelection();
+      renderPage();
+    });
+    $("artwork").addEventListener("change",updateArtworkGallerySelection);
     $("style").addEventListener("change",()=>{setStylePreset($("style").value);saveSettings();renderPage();});
     $("excerpt").addEventListener("input",renderPage);
     for(const id of ["book-title","author","chapter","subtitle"]) $(id).addEventListener("input",renderPage);
@@ -672,6 +726,8 @@
     $("reset-settings").addEventListener("click",resetSettings);
   }
   applySettingsToControls();
+  renderArtworkGallery();
+  updateArtworkGallerySelection();
   bindEvents();
   renderPage();
 })();
