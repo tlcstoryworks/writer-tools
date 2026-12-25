@@ -41,10 +41,8 @@
         </div>
         <div class="idea-card">
           <h3>Book Page Generator</h3>
-          <p><strong>Status:</strong> Playtesting · Decoration Library in planning.</p>
-          <p>The browser-based MVP now offers seven selectable visual designs: The Classic Novel, Modern Minimalist, Gothic Nocturne, Botanical Romance, The Mystery File, Midnight Horror, and Science Fiction. Each design has its own page framing and chapter-heading treatment while page colors and typography remain independently customizable. The generator now uses a square canvas only; the rectangular portrait option has been removed to better suit the selected artwork. Botanical Romance uses additional ornamental floral dingbats and vine details. Current feedback areas include visual polish, layout, typography, and export behavior.</p>
-          <p>A Decoration Library system blueprint and reusable collection-data template are now in the repository. The initial planned set has nine collections across four browsing families: Botanical, Romance, Ornamental, Vintage Print, Mystery, Gothic, Horror, Celestial, and Sci-Fi. Collections are separate from page designs: recommendations may highlight a match, but every collection remains available with every design. Fantasy, Adventure, Historical Fiction, Western, and Cozy are recorded as future candidates rather than initial commitments.</p>
-          <p>The first working Decoration Library pass is now being integrated: a catalog-backed picker, collection filtering, placement presets, opacity, canvas rendering, PNG export integration, and Rawpixel source links. Exact item-level URLs and license terms remain pending verification; the interface labels those records clearly rather than implying full attribution is complete.</p>
+          <p><strong>Status:</strong> Playtesting.</p>
+          <p>The browser-based MVP now offers seven selectable visual designs: The Classic Novel, Modern Minimalist, Gothic Nocturne, Botanical Romance, The Mystery File, Midnight Horror, and Science Fiction. Each design has its own page framing and chapter-heading treatment while page colors and typography remain independently customizable. The generator now uses a square canvas only; the rectangular portrait option has been removed. Botanical Romance uses additional ornamental floral dingbats and vine details. Current feedback areas include visual polish, layout, typography, and export behavior.</p>
         </div>
         <div class="idea-card">
           <h3>Writing-game crawls</h3>
@@ -137,32 +135,6 @@
         <div class="idea-card">
           <h3>Prompt Deck · future extension</h3>
           <p>The digital Prompt Generator is now in active testing. A physical or printable deck remains a possible extension once the digital system is settled.</p>
-        </div>
-
-        <div class="idea-card">
-          <h3>Book Page Generator · Decoration Library</h3>
-          <p>A planned extension to the browser-based page generator: a shared, interchangeable library of artwork collections. The initial collection set is grouped into four browsing families:</p>
-          <ul>
-            <li><strong>Nature &amp; beauty:</strong> Botanical, Romance.</li>
-            <li><strong>Classic &amp; archival:</strong> Ornamental, Vintage Print, Mystery.</li>
-            <li><strong>Dark &amp; atmospheric:</strong> Gothic, Horror.</li>
-            <li><strong>Speculative:</strong> Celestial, Sci-Fi.</li>
-          </ul>
-          <p>Fantasy, Adventure, Historical Fiction, Western, and Cozy are recorded as possible future collections, not part of the initial set. Collections are independent of page designs: design-aware recommendations may highlight useful artwork, but all collections remain selectable with every design.</p>
-          <p><strong>Agreed design:</strong> Temporary uploads by default, with an option to save artwork to a personal library stored locally in the browser using IndexedDB. Initial placement uses presets rather than full freeform drag-and-drop. Built-in artwork records include creator, source/item URL, rights/license, modification notes, tags, and accessible descriptions.</p>
-          <p><strong>Foundation now added:</strong> A system blueprint and reusable JSON collection/asset template are in <code>book-page/decorations/</code>. These define collection families, asset metadata, compatibility, placement vocabulary, storage behavior, and sourcing checks. They are planning assets only; no decoration picker or rendering code has been added yet.</p>
-          <p><strong>Implementation roadmap:</strong></p>
-          <ol>
-            <li>Finalize taxonomy, metadata, placement vocabulary, and rights checklist. <strong>Blueprint and initial catalog drafted.</strong></li>
-            <li>Implement the decoration data model and shared canvas/export renderer. <strong>First pass added.</strong></li>
-            <li>Build the collection browser, design recommendations, and attribution display. <strong>Initial picker and source links added; item-level links pending.</strong></li>
-            <li>Add temporary uploads and image validation.</li>
-            <li>Add placement presets and controls for scale, opacity, rotation, duplication, removal, and layer order.</li>
-            <li>Add opt-in IndexedDB personal-library storage and management.</li>
-            <li>Complete accessibility, responsive behavior, export fidelity, storage-failure handling, and documentation QA.</li>
-          </ol>
-          <p><strong>Status:</strong> First functional pass added for the initial five uploaded assets: catalog, collection browser, selection, preset placement, opacity, and shared canvas/export rendering. Next: verify direct Rawpixel item pages and licenses, expand the catalog, test the live browser/export behavior, then add multiple layered assets, advanced transforms, temporary uploads, and opt-in IndexedDB storage. The seven visual page designs remain available for playtesting; Mystery, Horror, and Sci-Fi are first-pass designs, and Botanical Romance has a more ornamental floral treatment. The color preset picker now groups palettes consistently by family: two each for Classic Paperback, Modern, Gothic, Romance, Mystery, Horror, and Sci-Fi, plus General palettes. All palettes remain independent of the selected page design.</p>
-          <a class="tool-link" href="../book-page/">Try the current Book Page Generator →</a>
         </div>
 
         <div class="idea-card">
