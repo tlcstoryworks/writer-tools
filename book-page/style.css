@@ -67,3 +67,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 /* Artwork background controls */
 #artwork-opacity { accent-color:var(--theme-accent); }
+
+/* Artwork placement controls */
+#artwork-placement { min-width:0; }
