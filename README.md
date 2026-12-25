@@ -73,6 +73,11 @@ Open it at:
 
 - `/book-page/` — Book Page Generator prototype
 
+Decoration Library planning files:
+
+- `book-page/decorations/README.md` — collection taxonomy, asset/rights metadata, placement, storage, and implementation blueprint
+- `book-page/decorations/collection-template.json` — reusable starter structure for collection and asset records
+
 ## Project structure
 
 ```
