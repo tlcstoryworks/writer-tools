@@ -134,6 +134,50 @@
           </div>
         </details>
 
+
+        <details class="settings-group">
+          <summary>Artwork backgrounds</summary>
+          <div class="settings-content">
+            <p class="field-help">Choose a scene to sit behind your page. The artwork is softened with your selected page color so your writing stays readable.</p>
+            <label class="field">Background artwork
+              <select id="artwork">
+                <option value="none">No artwork</option>
+                <optgroup label="Fantasy & enchanted places">
+                  <option value="castle-sky">Castle above the clouds</option>
+                  <option value="castle-valley">Castle in a mountain valley</option>
+                  <option value="enchanted-city">Enchanted city in the forest</option>
+                  <option value="enchanted-forest">Glowing woodland lake</option>
+                  <option value="violet-valley">Violet fantasy valley</option>
+                  <option value="ancient-temple">Overgrown ancient temple</option>
+                  <option value="fantasy-bakery">Cozy fantasy bakery</option>
+                </optgroup>
+                <optgroup label="Landscapes & journeys">
+                  <option value="autumn-woodland">Golden autumn woodland</option>
+                  <option value="sailing-dawn">Sailing ships at dawn</option>
+                  <option value="golden-harbor">Golden mountain harbor</option>
+                  <option value="open-sea">Misty open sea</option>
+                </optgroup>
+                <optgroup label="Dark & atmospheric">
+                  <option value="moonlit-cemetery">Moonlit cemetery</option>
+                  <option value="rainy-city">Rainy midnight city</option>
+                </optgroup>
+              </select>
+            </label>
+            <div class="field-grid">
+              <label class="field">Artwork visibility
+                <span class="range-value"><input id="artwork-opacity" type="range" min="0" max="70" step="5" value="30"><output id="artwork-opacity-value">30%</output></span>
+              </label>
+              <label class="field">Image fitting
+                <select id="artwork-fit">
+                  <option value="cover">Fill the page</option>
+                  <option value="contain">Show the whole image</option>
+                </select>
+              </label>
+            </div>
+            <p class="field-help">Fill the page crops the edges when needed. Show the whole image preserves the complete scene and leaves any extra space in your page color.</p>
+          </div>
+        </details>
+
         <details class="settings-group" open>
           <summary>Typography &amp; layout</summary>
           <div class="settings-content">
