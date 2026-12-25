@@ -8,7 +8,7 @@
     design:"classic", style:"neutral", paper:"#f8f5ee", ink:"#292724",
     font:"Georgia", fontSize:27, lineHeight:1.55, align:"left", margin:11, topPadding:10.5, bottomPadding:8.5,
     paragraphSpace:1.0, pageNumber:"none", pageNumberText:"1",
-    divider:"none", creditDivider:"line", artwork:"none", artworkOpacity:30, artworkFit:"cover"
+    divider:"none", creditDivider:"line", artwork:"none", artworkOpacity:30, artworkFit:"cover", artworkPlacement:"background"
   };
   const controlIds = Object.keys(DEFAULTS);
   const styles = {
@@ -35,6 +35,21 @@
     "enchanted-city":"WAkZaYEmE4zHkMvjeCVJ--1--R1VGY.jpg",
     "enchanted-forest":"WAkZaYEmE4zHkMvjeCVJ--2--QLJEU.jpg",
     "rainy-city":"Zvn3ekgGQq5Y6qJ1Qs6E--0--ZhjCK.jpg",
+
+    "hall-glow":"218Zm7K0JmjvQdIjDUSp--1--KXDZH.jpg",
+    "gothic-castle":"218Zm7K0JmjvQdIjDUSp--9--XAF86.jpg",
+    "autumn-river":"HAxGIh11aRm6ObJcIt7A--2--z5ql2.jpg",
+    "autumn-bridge":"HAxGIh11aRm6ObJcIt7A--9--bngbd.jpg",
+    "mountain-falls":"kaJ4jPkVS9Y20H1baALJ--1--C9K9H.jpg",
+    "cascading-falls":"kaJ4jPkVS9Y20H1baALJ--8--7QCZU.jpg",
+    "highland-falls":"kaJ4jPkVS9Y20H1baALJ--9--ND60Y.jpg",
+    "misty-stream":"lr1Okk41XlFFudobqoda--1--Z9K0C.jpg",
+    "forest-pond":"lr1Okk41XlFFudobqoda--4--QLDXM.jpg",
+    "castle-lake":"lr1Okk41XlFFudobqoda--5--KIOGN.jpg",
+    "lily-pond":"lr1Okk41XlFFudobqoda--6--2VT01.jpg",
+    "forest-portal":"lr1Okk41XlFFudobqoda--7--HAPPM.jpg",
+    "pastel-lake":"lr1Okk41XlFFudobqoda--8--XSQ7B.jpg",
+
     "castle-sky":"bXinTqKEKKAyHxAwDcZw.jpg",
     "castle-valley":"eM7H5fardtKOZ3MvaVy3--0--tzeSZ.jpg",
     "autumn-woodland":"gpo34TQ8VlULPMS2SwLu--4--2F95Q.jpg",
@@ -91,7 +106,7 @@
       paragraphSpace:Number($("paragraph-space").value),
       pageNumber:$("page-number").value, pageNumberText:$("page-number-text").value.trim(),
       divider:$("divider").value, creditDivider:$("credit-divider").value,
-      artwork:$("artwork").value, artworkOpacity:Number($("artwork-opacity").value), artworkFit:$("artwork-fit").value
+      artwork:$("artwork").value, artworkOpacity:Number($("artwork-opacity").value), artworkFit:$("artwork-fit").value, artworkPlacement:$("artwork-placement").value
     };
     ensureReadableContrast();
     updateOutputs();
@@ -145,17 +160,20 @@
     const entry=getArtwork(settings.artwork);
     if (!entry || entry.failed || !entry.image.complete || !entry.image.naturalWidth) return;
     const img=entry.image;
+    const placement=settings.artworkPlacement || "background";
+    const regionHeight=placement==="background" ? height : Math.round(height*.22);
+    const regionY=placement==="bottom" ? height-regionHeight : 0;
     const scale=settings.artworkFit==="contain"
-      ? Math.min(width/img.naturalWidth,height/img.naturalHeight)
-      : Math.max(width/img.naturalWidth,height/img.naturalHeight);
+      ? Math.min(width/img.naturalWidth,regionHeight/img.naturalHeight)
+      : Math.max(width/img.naturalWidth,regionHeight/img.naturalHeight);
     const drawWidth=img.naturalWidth*scale;
     const drawHeight=img.naturalHeight*scale;
     ctx.save();
-    ctx.drawImage(img,(width-drawWidth)/2,(height-drawHeight)/2,drawWidth,drawHeight);
-    // A page-color veil keeps the artwork atmospheric without sacrificing text contrast.
+    ctx.beginPath(); ctx.rect(0,regionY,width,regionHeight); ctx.clip();
+    ctx.drawImage(img,(width-drawWidth)/2,regionY+(regionHeight-drawHeight)/2,drawWidth,drawHeight);
     ctx.globalAlpha=1-(settings.artworkOpacity/100);
     ctx.fillStyle=settings.paper;
-    ctx.fillRect(0,0,width,height);
+    ctx.fillRect(0,regionY,width,regionHeight);
     ctx.restore();
   }
   function drawDesignFrame(width,height,margin) {
@@ -638,7 +656,7 @@
     renderPage();
   }
   function bindEvents() {
-    for(const id of ["design","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink","artwork","artwork-opacity","artwork-fit"]) {
+    for(const id of ["design","font","font-size","line-height","align","margin","paragraph-space","top-padding","bottom-padding","page-number","page-number-text","divider","credit-divider","paper","ink","artwork","artwork-opacity","artwork-fit","artwork-placement"]) {
       $(id).addEventListener("input",()=>{ readControls(id); renderPage(); });
       $(id).addEventListener("change",()=>{ readControls(id); renderPage(); });
     }
