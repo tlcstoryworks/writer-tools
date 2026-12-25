@@ -7,6 +7,7 @@
   <title>Master Prompt Generator · Test Preview · TLC Storyworks</title>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stream.css">
 </head>
 <body data-tool="prompt-generator">
   <main class="pg-shell">
@@ -15,7 +16,6 @@
       <p class="eyebrow">TLC Storyworks · Writer Tools · TEST PREVIEW</p>
       <h1>Master Prompt Generator</h1>
       <p class="preview-notice">Test preview — this version is separate from the live generator.</p>
-      <p class="preview-link"><a class="tool-action-link" href="stream.html?control">Open Prompt Stream Studio · Event controls + OBS timer →</a></p>
       <p class="intro">Six kinds of story ingredients. Hundreds of ways to bring them together. Roll the dice, build your own combination, and see where the prompts take you.</p>
       <div class="bank-meta"><span><strong>600</strong> Core prompts</span><span>6 categories</span><span>Writer chooses the story</span></div>
     </header>
@@ -64,10 +64,84 @@
       <p class="creative-note">These are story ingredients, not instructions. Interpret them literally, metaphorically, or sideways. The story is yours to make.</p>
     </section>
 
+
+    <details id="stream-studio" class="studio-disclosure">
+      <summary>
+        <span><strong>Stream Studio & challenge presets</strong><small>Prompt types, event controls, sprint timer, and OBS display</small></span>
+        <span class="studio-summary-action">Open controls</span>
+      </summary>
+      <section id="host-panel" class="stream-host" aria-labelledby="host-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Stream session</p><h2 id="host-heading">Host controls</h2></div><span class="dice-mark" aria-hidden="true">✦</span></div>
+        <section class="prompt-picker" aria-labelledby="picker-heading"><div class="picker-heading"><div><p class="eyebrow">Challenge setup</p><h2 id="picker-heading">Prompt type & ingredients</h2></div><span class="event-spark" aria-hidden="true">✦</span></div><div id="prompt-picker-host" class="picker-controls"></div><p class="helper-text">Choose a challenge style, then fine-tune its ingredients. Full story mix keeps the original dice rules.</p></section>
+        <div class="stream-toolbar">
+          <label>Display layout
+            <select id="layout-select"><option value="single">Single Prompt Card</option><option value="grid">Ingredient Grid</option><option value="rolling">Rolling Reveal</option></select>
+          </label>
+          <button id="open-viewer" class="secondary-button" type="button">Open OBS viewer ↗</button>
+        </div>
+        <div class="stream-actions">
+          <button id="stream-roll" class="primary-button" type="button">Roll a challenge</button>
+          <button id="stream-reveal" class="secondary-button" type="button" disabled>Reveal next</button>
+          <button id="stream-back" class="secondary-button" type="button" disabled>Previous</button>
+          <button id="stream-reroll" class="secondary-button" type="button" disabled>Reroll current</button>
+          <button id="stream-reset" class="secondary-button" type="button">Reset display</button>
+        </div>
+        <p id="stream-status" class="status" role="status" aria-live="polite">Loading the prompt bank…</p>
+        <section class="event-panel" aria-labelledby="event-heading">
+          <div class="event-panel-heading"><div><p class="eyebrow">Event tools</p><h2 id="event-heading">Writing session controls</h2></div><span class="event-spark" aria-hidden="true">✧</span></div>
+          <div class="event-fields">
+            <label>Event title<input id="event-title" type="text" maxlength="70" value="TLC Storyworks Writing Session"></label>
+            <label>Current round<input id="round-label" type="text" maxlength="50" value="Round 1"></label>
+          </div>
+          <div class="event-actions">
+            <button id="start-round" class="primary-button" type="button">Start round</button>
+            <button id="next-round" class="secondary-button" type="button">Next round</button>
+            <button id="end-event" class="secondary-button" type="button">End event</button>
+          </div>
+          <div class="timer-panel">
+            <div class="timer-readout"><span class="timer-label">WRITING SPRINT</span><strong id="host-timer" class="timer-digits">25:00</strong><span id="timer-state" class="timer-state">Ready to begin</span></div>
+            <div class="timer-controls">
+              <label>Duration<select id="timer-preset"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="25" selected>25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="custom">Custom</option></select></label>
+              <label id="custom-duration-wrap" hidden>Custom minutes<input id="custom-duration" type="number" min="1" max="180" step="1" value="25" inputmode="numeric"></label>
+              <button id="apply-duration" class="prompt-action" type="button">Apply duration</button>
+            </div>
+            <div class="event-actions timer-buttons"><button id="timer-start" class="primary-button" type="button">Start timer</button><button id="timer-pause" class="secondary-button" type="button" disabled>Pause</button><button id="timer-reset" class="secondary-button" type="button">Reset timer</button></div>
+          </div>
+          <p id="event-status" class="status" role="status" aria-live="polite">Set up a round, then start the timer when everyone is ready.</p>
+        </section>
+        <div class="stream-links">
+          <p><strong>OBS Browser Source</strong></p><code id="viewer-url"></code>
+          <p><strong>Interactive fallback</strong></p><code id="fallback-url"></code>
+          <p><a id="fallback-link" class="tool-action-link" href="stream.html?viewer&amp;control=1" target="_blank" rel="noopener">Open interactive fallback ↗</a></p>
+          <button id="copy-viewer" class="prompt-action" type="button">Copy viewer URL</button>
+          <p class="helper-text">Use the viewer URL as an OBS or Streamlabs Browser Source. Keep this page open as your host control room. The event banner and sprint timer appear above the prompt display.</p>
+        </div>
+      </section>
+    </details>
+    <section id="viewer-panel" class="stream-viewer" aria-label="Prompt and event display" hidden>
+      <div class="viewer-brand"><span>TLC STORYWORKS</span><span>MASTER PROMPT GENERATOR</span></div>
+      <section id="event-overlay" class="event-overlay" aria-label="Writing event status">
+        <div class="event-overlay-copy"><span id="viewer-event-title">TLC Storyworks Writing Session</span><strong id="viewer-round">Round 1</strong></div>
+        <div class="event-overlay-timer"><span>WRITING SPRINT</span><strong id="viewer-timer">25:00</strong></div>
+      </section>
+      <div id="viewer-content" class="viewer-content"><p class="viewer-empty">Waiting for the host to roll a challenge…</p></div>
+      <div id="fallback-controls" class="fallback-controls" hidden>
+        <section class="prompt-picker viewer-picker" aria-label="Prompt challenge setup"><div id="prompt-picker-viewer" class="picker-controls"></div></section>
+        <button id="fallback-roll" type="button" class="primary-button">Roll challenge</button>
+        <button id="fallback-reveal" type="button" class="secondary-button" disabled>Reveal next</button>
+        <button id="fallback-back" type="button" class="secondary-button" disabled>Previous</button>
+        <button id="fallback-reroll" type="button" class="secondary-button" disabled>Reroll current</button>
+        <button id="fallback-reset" type="button" class="secondary-button">Reset</button>
+      </div>
+      <p id="viewer-status" class="viewer-status" aria-live="polite"></p>
+    </section>
+
     <footer class="pg-footer"><a href="../">TLC Storyworks Writing Tools</a><span>Made for stories, not rules.</span></footer>
   </main>
   <script src="theme.js"></script>
   <script src="engine.js"></script>
+  <script src="event-engine.js"></script>
   <script src="app.js"></script>
+  <script src="stream.js"></script>
 </body>
 </html>
