@@ -64,3 +64,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 .color-contrast-help { grid-column:1 / -1; margin:-.35rem 0 .8rem; }
 
+
+/* Artwork background controls */
+#artwork-opacity { accent-color:var(--theme-accent); }
